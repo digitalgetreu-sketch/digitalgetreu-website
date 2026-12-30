@@ -173,6 +173,9 @@ dialog b{font-size:25px;letter-spacing:-.02em;line-height:1.15;display:block;mar
  .inhalt{padding-top:20px}.chat{padding:18px 14px}.chat p{max-width:94%}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seiten{overflow-x:auto}}
+.vorteil{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:18px 0 12px;font-size:15px;line-height:1.3}
+.vorteil b,.stand .vorteil b{display:inline-block;font-size:15px;line-height:1.3;letter-spacing:0;background:#FF5A36;color:#14110F;border-radius:99px;padding:5px 12px;font-weight:800;white-space:nowrap}
+.kasse .vorteil,.stand .vorteil{justify-content:center;text-align:center}
 .stand .knopf{padding-left:14px;padding-right:14px;white-space:nowrap}
 .pvgl{display:grid;gap:8px;margin:0 0 20px;max-width:460px}.pvgl li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 18px;border-radius:14px;background:var(--glas);border:1px solid var(--rand);font-size:17px}.pvgl b{font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums}.pvgl .pguide{border-color:var(--gelb);background:rgba(255,179,0,.13)}.pvgl .pguide b{color:var(--gelb);font-size:26px}
 .statt{font-size:17px;font-weight:600}.kasse .statt{color:#4A453E;font-size:18px}.links .statt{margin-top:12px}.statt.gross{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:16px}.statt.gross b{color:var(--gelb)}
@@ -191,8 +194,8 @@ footer{flex-wrap:wrap}
     <h1>Fixe und optimiere dein Meta-Tracking <em>mit Claude.</em></h1>
     <p class="gross"><b>Ganz ohne teure Agentur.</b> Du kopierst einen Prompt, schickst einen Screenshot mit und Claude sagt dir, wo du klicken musst.</p>
     <ul class="pvgl"><li><span>Machen lassen (Beispiel)</span><b>1.692 €</b></li><li class="pguide"><span>Selbst mit dem Guide</span><b>4,99 €</b></li></ul>
-    <a class="knopf" href="#kaufen">Guide für 4,99 € holen</a>
-    <p class="klein">Bis 15. Januar, danach 19,99 €. Du zahlst einmal und lädst die PDF sofort herunter. Claude ist nicht enthalten.</p>
+    <p class="vorteil"><b>75 % günstiger</b><span>als ab 16. Januar (dann 19,99 €)</span></p><a class="knopf" href="#kaufen">Guide für 4,99 € holen</a>
+    <p class="klein">Angebot bis 15. Januar. Du zahlst einmal und lädst die PDF sofort herunter. Claude ist nicht enthalten.</p>
   </div>
   <div class="buehne" aria-hidden="true">
     <div class="blatt b1"><img src="bilder/p15.jpg" alt=""></div>
@@ -211,7 +214,7 @@ footer{flex-wrap:wrap}
       <ul><li><span>Einrichten, 6 Std. × 94 €</span><b>564 €</b></li><li><span>Prüfen, 12 × 1 Std.</span><b>1.128 €</b></li><li><span>Jeden Monat wieder</span><b>94 €</b></li></ul></div>
     <span class="gegen" aria-hidden="true">vs.</span>
     <div class="seite selbst"><h3>Du machst es mit Claude</h3><div class="summe">4,99 €</div><p class="plus">bis 15. Januar, danach 19,99 €</p>
-      <ul><li><span>Dieser Guide, einmalig</span><b>4,99 €</b></li><li><span>Einrichten und Prüfen</span><b>ca. 8 Std. selbst</b></li></ul><a class="knopf holen" href="#kaufen">Guide für 4,99 € holen</a></div>
+      <ul><li><span>Dieser Guide, einmalig</span><b>4,99 €</b></li><li><span>Einrichten und Prüfen</span><b>ca. 8 Std. selbst</b></li></ul><p class="vorteil"><b>75 % günstiger</b><span>als ab 16. Januar (dann 19,99 €)</span></p><a class="knopf holen" href="#kaufen">Guide für 4,99 € holen</a></div>
   </div>
   <div class="agentur">
     <div><label for="monat">Was zahlst du deiner Agentur im Monat? <output id="wert" for="monat">1.500 €</output></label><input id="monat" type="range" min="500" max="5000" step="100" value="1500"></div>
@@ -227,8 +230,7 @@ footer{flex-wrap:wrap}
     <li><div><b>19 Prompts zum Kopieren</b><span>Auf 24 Seiten, dazu ein Plan für 5 Tage</span></div></li>
     <li><div><b>Aus der Praxis</b><span>Ich bin David und mache seit über 8 Jahren Paid Social</span></div></li>
   </ul></div>
-  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div><p class="statt"><b>Ab 16. Januar 19,99 €</b></p>
-  <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
+  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div>  <p class="vorteil"><b>75 % günstiger</b><span>als ab 16. Januar (dann 19,99 €)</span></p><button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
   <p class="klein">Einmal zahlen, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
 </div></div></section>
 
@@ -255,7 +257,7 @@ footer{flex-wrap:wrap}
     <li>Kampagnen hängen in der Lernphase</li><li>Der Pixel feuert, bevor jemand zustimmt</li>
   </ul></div>
   <div class="seiten" role="region" aria-label="Blick in den Guide"><div class="lauf">
-    <img src="bilder/p6.jpg" alt="Seite 6: Schnell-Check" width="460" height="651"><img src="bilder/p7.jpg" alt="Seite 7: Claude einrichten" width="460" height="651"><img src="bilder/p12.jpg" alt="Seite 12: Ein Kauf zählt einmal" width="460" height="651"><img src="bilder/p15.jpg" alt="Seite 15: Nur passende Leads" width="460" height="651"><img src="bilder/p17.jpg" alt="Seite 17: Echte Käufer melden" width="460" height="651"><img src="bilder/p21.jpg" alt="Seite 21: In 5 Tagen durch" width="460" height="651">
+    <img src="bilder/p6.jpg" alt="Seite 6: Schnell-Check" width="460" height="651"><img src="bilder/p7.jpg" alt="Seite 7: Ohne Kontext rät jede KI" width="460" height="651"><img src="bilder/p12.jpg" alt="Seite 12: Ein Kauf, zweimal gezählt" width="460" height="651"><img src="bilder/p15.jpg" alt="Seite 15: Jedes Formular zählt als Lead" width="460" height="651"><img src="bilder/p17.jpg" alt="Seite 17: Wer wirklich kauft, erfährt Meta nicht" width="460" height="651"><img src="bilder/p21.jpg" alt="Seite 21: Alles auf einmal verdeckt Ursachen" width="460" height="651">
   </div></div>
 </section>
 
@@ -264,7 +266,7 @@ footer{flex-wrap:wrap}
   <p class="gross">Dauert zwei Minuten. Hak nur ab, was du sicher weißt. Alles andere lässt du offen.</p>
   <div class="check-in">
     <ul><li><label><input type="checkbox">Klickt jemand auf „Ablehnen“, senden Pixel und Server nichts</label></li><li><label><input type="checkbox">Beim Testen feuert jedes Event genau einmal</label></li><li><label><input type="checkbox">Meine Events kommen über Browser und Server an</label></li><li><label><input type="checkbox">Mein Testkauf wird als dedupliziert angezeigt</label></li><li><label><input type="checkbox">Wert und Währung stimmen mit dem Shop überein</label></li><li><label><input type="checkbox">Bei der Event Match Quality hat Meta keine Empfehlungen mehr für mich</label></li><li><label><input type="checkbox">Nur passende Leads zählen als Conversion</label></li><li><label><input type="checkbox">Mein CRM meldet Meta, was aus den Leads wird</label></li><li><label><input type="checkbox">Mein Event kommt oft genug rein, rund 50 Mal pro Woche</label></li><li><label><input type="checkbox">Ich habe im letzten Monat einen Testkauf gemacht</label></li></ul>
-    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Da ist noch viel offen. Schau dir erst das Tracking an, bevor du mehr Budget reinsteckst.</p><a class="knopf" href="#kaufen-unten">Guide für 4,99 € holen</a></div>
+    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Da ist noch viel offen. Schau dir erst das Tracking an, bevor du mehr Budget reinsteckst.</p><p class="vorteil"><b>75 % günstiger</b><span>als ab 16. Januar (dann 19,99 €)</span></p><a class="knopf" href="#kaufen-unten">Guide für 4,99 € holen</a></div>
   </div>
 </div></section>
 <section class="kunden"><div class="b">
@@ -295,8 +297,7 @@ footer{flex-wrap:wrap}
     <li><div><b>19 Prompts zum Kopieren</b><span>Auf 24 Seiten, dazu ein Plan für 5 Tage</span></div></li>
     <li><div><b>Aus der Praxis</b><span>Ich bin David und mache seit über 8 Jahren Paid Social</span></div></li>
   </ul></div>
-  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div><p class="statt"><b>Ab 16. Januar 19,99 €</b></p>
-  <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
+  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div>  <p class="vorteil"><b>75 % günstiger</b><span>als ab 16. Januar (dann 19,99 €)</span></p><button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
   <p class="klein">Einmal zahlen, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
 </div></div></section>
 </main>
