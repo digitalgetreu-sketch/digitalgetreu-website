@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkliste Meta-Tracking | digitalgetreu</title>
-<meta name="description" content="10 Punkte für sauberes Meta-Tracking, mit fertigen Prompts für Claude und ChatGPT. Kostenlos per E-Mail.">
+<meta name="description" content="10 Punkte für sauberes Meta-Tracking, mit 12 fertigen Prompts für Claude und ChatGPT. Kostenlos per E-Mail.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://digitalgetreu.de/tracking-checkliste.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="digitalgetreu">
 <meta property="og:url" content="https://digitalgetreu.de/tracking-checkliste.html">
 <meta property="og:title" content="Checkliste Meta-Tracking">
-<meta property="og:description" content="10 Punkte für sauberes Meta-Tracking, mit fertigen Prompts für Claude und ChatGPT.">
+<meta property="og:description" content="10 Punkte für sauberes Meta-Tracking, mit 12 fertigen Prompts für Claude und ChatGPT.">
 <meta property="og:image" content="https://digitalgetreu.de/vorschau.jpg">
 <meta name="theme-color" content="#FBF7F0">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <style>
-main section{padding:80px 0}
+main section{padding:56px 0}
 main .start{display:grid;grid-template-columns:1.1fr .9fr;gap:36px 64px;align-items:center;padding-top:56px}
 .start h1{font-size:clamp(38px,5.4vw,68px)}
 .start .gross{margin:26px 0 0}
@@ -39,18 +39,31 @@ main .start{display:grid;grid-template-columns:1.1fr .9fr;gap:36px 64px;align-it
 .vergleich b{font-size:19px}
 .legende2{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin-top:18px;color:var(--leise)}
 .legende2 span{display:flex;gap:8px;align-items:center}.legende2 i{width:14px;height:14px;border-radius:50%;background:var(--rot)}.legende2 .nein{background:#A79D8F}.legende2 .leer{background:none;border:2px dashed #A79D8F}
-.inhalt li{padding:18px 0}.inhalt b{font-size:20px}
-.prompt{background:var(--fg);color:var(--bg);border-radius:28px;padding:34px 36px;font-size:18px;line-height:1.6;max-width:820px}
-.prompt mark{background:#FFB300;color:var(--fg);border-radius:6px;padding:1px 7px}
-.prompt p+p{margin-top:14px}
-main .ende{padding-bottom:110px}
+.eingabe{display:grid;gap:6px;font-weight:600;font-size:16px}
+.eingabe small{font-weight:400;color:var(--leise);font-size:15px}
+.eingabe input{font:inherit;font-weight:400;font-size:18px;color:inherit;width:100%;padding:13px 16px;border:1.5px solid #8C8377;border-radius:14px;background:#fff}
+.eingabe input::placeholder{color:#766D62;opacity:1}
+.eingabe input[aria-invalid=true]{border-color:#B3261E}
+.fehler{color:#B3261E;font-size:15px}.fehler[hidden]{display:none}
+.formular :focus-visible{outline:3px solid var(--rot);outline-offset:2px}
+.formular button{font:inherit;font-weight:600;border:0;cursor:pointer;width:100%}
+.hilfe{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center;background:var(--fg);color:var(--bg);border-radius:28px;padding:40px}
+.hilfe img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:130px 130px 8px 8px}
+.hilfe h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:18px}
+.hilfe p{max-width:520px}
+.hilfe .knopf{background:var(--bg);color:var(--fg)}
+.wege{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin-top:28px}
+main .ende{padding-bottom:80px}
 @media(max-width:760px){
- main section{padding:48px 0}
+ main section{padding:32px 0}
  header .knopf{display:none}
  main .start{grid-template-columns:1fr;gap:26px;padding-top:34px}
  .start .gross{margin-top:16px;font-size:19px}
  .formular{padding:24px 20px;border-radius:22px;margin:0 -8px 0 -14px}
- .vergleich{grid-template-columns:1fr}.vergleich>div,.prompt{padding:24px 22px;border-radius:22px}
+ .vergleich{grid-template-columns:1fr}.vergleich>div{padding:20px 22px;border-radius:22px}
+ .punktfeld{margin:16px 0 12px}
+ .hilfe{grid-template-columns:1fr;gap:22px;padding:26px 22px;border-radius:22px}.hilfe img{width:130px}
+ .hilfe .knopf{width:100%;text-align:center;padding:16px 12px;white-space:nowrap}
  h2{margin-bottom:28px}
 }
 </style>
@@ -61,15 +74,16 @@ main .ende{padding-bottom:110px}
 <section class="start">
   <div>
     <h1>Sieht Meta deine echten Käufe und Leads?</h1>
-    <p class="gross">Prüf es mit 10 Punkten. Die Prompts für Claude und ChatGPT helfen dir beim Beheben.</p>
+    <p class="gross">10 Punkte zum Abhaken. Mit 12 fertigen Prompts für Claude und ChatGPT.</p>
   </div>
   <div>
-    <div class="formular" id="holen">
-      <h2>Checkliste kostenlos per E-Mail</h2>
-      <p>Tipp auf den Knopf und schick die fertige Nachricht ab. Ich antworte dir mit der Checkliste.</p>
-      <a class="knopf" href="mailto:digitalgetreu@gmail.com?subject=Checkliste%20Meta-Tracking&amp;body=Hallo%20David%2C%0D%0A%0D%0Aschick%20mir%20bitte%20die%20Checkliste%20Meta-Tracking.%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe">Checkliste anfordern ✉️</a>
-      <p class="klar">Es öffnet sich nichts? Schreib „Checkliste“ an <a href="mailto:digitalgetreu@gmail.com">digitalgetreu@gmail.com</a>. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
-    </div>
+    <form class="formular" id="holen" novalidate>
+      <h2>Hol dir die Checkliste</h2>
+      <div class="eingabe"><label for="vorname">Dein Vorname</label><input id="vorname" autocomplete="given-name" enterkeyhint="next" aria-describedby="fehler"><span class="fehler" id="fehler" hidden>Wie heißt du?</span></div>
+      <div class="eingabe"><label for="problem">Wo hakt es bei dir? <small>(freiwillig)</small></label><input id="problem" maxlength="300" placeholder="z. B. viele Leads, keiner kauft" enterkeyhint="send"></div>
+      <button class="knopf" type="submit">Kostenlos anfordern</button>
+      <p class="klar" id="hinweis" role="status">Es öffnet sich eine fertige E-Mail an mich. Nur noch abschicken. <a href="datenschutz.html">Datenschutz</a></p>
+    </form>
   </div>
 </section>
 
@@ -82,29 +96,15 @@ main .ende{padding-bottom:110px}
   <p class="legende2"><span><i></i>passt</span><span><i class="nein"></i>passt nicht</span><span><i class="leer"></i>nicht gemeldet</span><span>Beispielzahlen</span></p>
 </section>
 
-<section>
-  <h2>Welches Problem kennst du?</h2>
-  <ul class="liste inhalt">
-    <li><b>Der Pixel feuert, bevor jemand zustimmt</b><span>1. Einwilligung zuerst</span></li>
-    <li><b>Keiner weiß, was alles an Meta sendet</b><span>2. Eine Quelle, ein Pixel</span></li>
-    <li><b>Meta sieht nur einen Teil deiner Käufe</b><span>3. Conversion API dazu</span></li>
-    <li><b>Meta meldet mehr Käufe, als du hattest</b><span>4. Gleiche Event-ID</span></li>
-    <li><b>Der ROAS passt nicht zum Shop</b><span>5. Richtiger Kaufwert</span></li>
-    <li><b>Events lassen sich niemandem zuordnen</b><span>6. Bessere Zuordnung</span></li>
-    <li><b>Viele Leads, schlechte Qualität</b><span>7. Vorfiltern</span></li>
-    <li><b>Viele Formulare, aber niemand kauft</b><span>8. Echte Leads zurückmelden</span></li>
-    <li><b>Kampagnen hängen in der Lernphase</b><span>9. Richtiges Event wählen</span></li>
-    <li><b>Das Tracking ging kaputt, und keiner hat es gemerkt</b><span>10. Regelmäßig testen</span></li>
-  </ul>
-</section>
-
 <section class="ende">
-  <h2>So sieht ein Prompt aus</h2>
-  <div class="prompt">
-    <p>Ich will, dass Meta nur passende Leads als Conversion zählt. Mein Formular läuft auf <mark>WordPress</mark>. Ein Lead passt, wenn <mark>das Budget über 2.000 € liegt und der Start in den nächsten 3 Monaten ist</mark>.</p>
-    <p>Zeig mir Schritt für Schritt, wie ich das Event „QualifiedLead“ nur dann auslöse. Es darf erst nach der Einwilligung feuern. Die Antworten aus dem Formular dürfen nicht an Meta gehen. Sag mir am Ende, wie ich es im Events Manager teste.</p>
+  <div class="hilfe">
+    <picture><source type="image/avif" srcset="david-480.avif 480w, david-900.avif 800w" sizes="(max-width:760px) 130px, 260px"><img src="david.jpg" alt="David Philipp" width="800" height="1066" loading="lazy"></picture>
+    <div>
+      <h2>Du brauchst Hilfe? Melde dich bei mir.</h2>
+      <p>Ich bin David und mache seit über 8 Jahren Paid Social. Im kostenlosen Erstgespräch bekommst du eine ehrliche Einschätzung.</p>
+      <p class="wege"><a class="knopf" href="./#kontakt">Kostenloses Erstgespräch 💬</a><a class="link" href="./">Mehr über mich</a></p>
+    </div>
   </div>
-  <p style="margin-top:32px"><a class="knopf" href="#holen">Checkliste holen</a></p>
 </section>
 </main>
 <footer><span><a href="./">Startseite</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
@@ -112,6 +112,19 @@ main .ende{padding-bottom:110px}
 document.querySelectorAll('.punktfeld').forEach((f) => {
   const passt = [1, 4, 6, 9, 11, 14, 17, 18];
   f.innerHTML = Array.from({length: 20}, (_, i) => `<i class="${passt.includes(i) ? '' : f.dataset.n}"></i>`).join('');
+});
+const $ = (id) => document.getElementById(id);
+const fehlt = (an) => { $('fehler').hidden = !an; $('vorname').setAttribute('aria-invalid', an); };
+$('vorname').addEventListener('input', () => fehlt(false));
+$('holen').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('vorname').value.trim(), problem = $('problem').value.trim();
+  fehlt(!name);
+  if (!name) return $('vorname').focus();
+  const text = `Hallo David,\r\n\r\nschick mir bitte die Checkliste Meta-Tracking.\r\n${problem ? `\r\nHier hakt es bei mir: ${problem}\r\n` : ''}\r\nViele Grüße\r\n${name}`;
+  const mail = 'mailto:digitalgetreu@gmail.com?subject=' + encodeURIComponent('Checkliste Meta-Tracking') + '&body=' + encodeURIComponent(text);
+  $('hinweis').innerHTML = 'Schick die E-Mail ab, dann antworte ich dir mit der Checkliste. Es hat sich nichts geöffnet? Schreib „Checkliste“ an <a href="mailto:digitalgetreu@gmail.com">digitalgetreu@gmail.com</a>.';
+  location.href = mail;
 });
 </script>
 </body>
