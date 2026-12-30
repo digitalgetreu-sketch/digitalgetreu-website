@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkliste Meta-Tracking | digitalgetreu</title>
+<meta name="description" content="10 Punkte für sauberes Meta-Tracking, mit fertigen Prompts für Claude und ChatGPT. Kostenlos per E-Mail.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://digitalgetreu.de/tracking-checkliste.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="digitalgetreu">
+<meta property="og:url" content="https://digitalgetreu.de/tracking-checkliste.html">
+<meta property="og:title" content="Checkliste Meta-Tracking">
+<meta property="og:description" content="10 Punkte für sauberes Meta-Tracking, mit fertigen Prompts für Claude und ChatGPT.">
+<meta property="og:image" content="https://digitalgetreu.de/vorschau.jpg">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+main section{padding:80px 0}
+main .start{display:grid;grid-template-columns:1.1fr .9fr;gap:36px 64px;align-items:center;padding-top:56px}
+.start h1{font-size:clamp(38px,5.4vw,68px)}
+.start .gross{margin:26px 0 0}
+.formular{background:#fff;border-radius:28px;padding:32px;display:grid;gap:18px}
+.formular h2{font-size:28px;margin:0;letter-spacing:-.02em;line-height:1.15}
+.formular .knopf{text-align:center}
+.klar{font-size:14px;line-height:1.45;color:var(--leise)}
+.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vergleich>div{border-radius:28px;padding:32px;background:#EFE7DA}
+.vergleich>div+div{background:#FFF0C7}
+.vergleich h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.punktfeld{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:24px 0 20px}
+.punktfeld i{aspect-ratio:1;border-radius:50%;background:var(--rot)}
+.punktfeld .nein{background:#A79D8F}.punktfeld .leer{background:none;border:2px dashed #A79D8F}
+.vergleich b{font-size:19px}
+.legende2{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin-top:18px;color:var(--leise)}
+.legende2 span{display:flex;gap:8px;align-items:center}.legende2 i{width:14px;height:14px;border-radius:50%;background:var(--rot)}.legende2 .nein{background:#A79D8F}.legende2 .leer{background:none;border:2px dashed #A79D8F}
+.inhalt li{padding:18px 0}.inhalt b{font-size:20px}
+.prompt{background:var(--fg);color:var(--bg);border-radius:28px;padding:34px 36px;font-size:18px;line-height:1.6;max-width:820px}
+.prompt mark{background:#FFB300;color:var(--fg);border-radius:6px;padding:1px 7px}
+.prompt p+p{margin-top:14px}
+main .ende{padding-bottom:110px}
+@media(max-width:760px){
+ main section{padding:48px 0}
+ header .knopf{display:none}
+ main .start{grid-template-columns:1fr;gap:26px;padding-top:34px}
+ .start .gross{margin-top:16px;font-size:19px}
+ .formular{padding:24px 20px;border-radius:22px;margin:0 -8px 0 -14px}
+ .vergleich{grid-template-columns:1fr}.vergleich>div,.prompt{padding:24px 22px;border-radius:22px}
+ h2{margin-bottom:28px}
+}
+</style>
+</head>
+<body>
+<header><a class="marke" href="./">digitalgetreu<i>.</i></a><a class="knopf klein" href="./#kontakt">Erstgespräch</a></header>
+<main>
+<section class="start">
+  <div>
+    <h1>Sieht Meta deine echten Käufe und Leads?</h1>
+    <p class="gross">Prüf es mit 10 Punkten. Die Prompts für Claude und ChatGPT helfen dir beim Beheben.</p>
+  </div>
+  <div>
+    <div class="formular" id="holen">
+      <h2>Checkliste kostenlos per E-Mail</h2>
+      <p>Tipp auf den Knopf und schick die fertige Nachricht ab. Ich antworte dir mit der Checkliste.</p>
+      <a class="knopf" href="mailto:digitalgetreu@gmail.com?subject=Checkliste%20Meta-Tracking&amp;body=Hallo%20David%2C%0D%0A%0D%0Aschick%20mir%20bitte%20die%20Checkliste%20Meta-Tracking.%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe">Checkliste anfordern ✉️</a>
+      <p class="klar">Es öffnet sich nichts? Schreib „Checkliste“ an <a href="mailto:digitalgetreu@gmail.com">digitalgetreu@gmail.com</a>. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Meta sucht dir die Leute, die du meldest</h2>
+  <div class="vergleich">
+    <div><h3>Jedes Formular zählt</h3><div class="punktfeld" data-n="nein"></div><b>20 Leads gemeldet, nur 8 passen</b></div>
+    <div><h3>Nur passende Leads zählen</h3><div class="punktfeld" data-n="leer"></div><b>8 Leads gemeldet, alle 8 passen</b></div>
+  </div>
+  <p class="legende2"><span><i></i>passt</span><span><i class="nein"></i>passt nicht</span><span><i class="leer"></i>nicht gemeldet</span><span>Beispielzahlen</span></p>
+</section>
+
+<section>
+  <h2>Welches Problem kennst du?</h2>
+  <ul class="liste inhalt">
+    <li><b>Der Pixel feuert, bevor jemand zustimmt</b><span>1. Einwilligung zuerst</span></li>
+    <li><b>Keiner weiß, was alles an Meta sendet</b><span>2. Eine Quelle, ein Pixel</span></li>
+    <li><b>Meta sieht nur einen Teil deiner Käufe</b><span>3. Conversion API dazu</span></li>
+    <li><b>Meta meldet mehr Käufe, als du hattest</b><span>4. Gleiche Event-ID</span></li>
+    <li><b>Der ROAS passt nicht zum Shop</b><span>5. Richtiger Kaufwert</span></li>
+    <li><b>Events lassen sich niemandem zuordnen</b><span>6. Bessere Zuordnung</span></li>
+    <li><b>Viele Leads, schlechte Qualität</b><span>7. Vorfiltern</span></li>
+    <li><b>Viele Formulare, aber niemand kauft</b><span>8. Echte Leads zurückmelden</span></li>
+    <li><b>Kampagnen hängen in der Lernphase</b><span>9. Richtiges Event wählen</span></li>
+    <li><b>Das Tracking ging kaputt, und keiner hat es gemerkt</b><span>10. Regelmäßig testen</span></li>
+  </ul>
+</section>
+
+<section class="ende">
+  <h2>So sieht ein Prompt aus</h2>
+  <div class="prompt">
+    <p>Ich will, dass Meta nur passende Leads als Conversion zählt. Mein Formular läuft auf <mark>WordPress</mark>. Ein Lead passt, wenn <mark>das Budget über 2.000 € liegt und der Start in den nächsten 3 Monaten ist</mark>.</p>
+    <p>Zeig mir Schritt für Schritt, wie ich das Event „QualifiedLead“ nur dann auslöse. Es darf erst nach der Einwilligung feuern. Die Antworten aus dem Formular dürfen nicht an Meta gehen. Sag mir am Ende, wie ich es im Events Manager teste.</p>
+  </div>
+  <p style="margin-top:32px"><a class="knopf" href="#holen">Checkliste holen</a></p>
+</section>
+</main>
+<footer><span><a href="./">Startseite</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script>
+document.querySelectorAll('.punktfeld').forEach((f) => {
+  const passt = [1, 4, 6, 9, 11, 14, 17, 18];
+  f.innerHTML = Array.from({length: 20}, (_, i) => `<i class="${passt.includes(i) ? '' : f.dataset.n}"></i>`).join('');
+});
+</script>
+</body>
+</html>
