@@ -173,6 +173,7 @@ dialog b{font-size:25px;letter-spacing:-.02em;line-height:1.15;display:block;mar
  .inhalt{padding-top:20px}.chat{padding:18px 14px}.chat p{max-width:94%}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seiten{overflow-x:auto}}
+.statt{font-size:17px;font-weight:600}.kasse .statt{color:#4A453E;font-size:18px}.links .statt{margin-top:12px}.statt.gross{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:16px}.statt.gross b{color:var(--gelb)}
 .duell .seite.selbst .summe{font-size:clamp(32px,3.6vw,42px)}
 .kasse .haken{display:flex;gap:10px;text-align:left;font-size:13.5px;line-height:1.45;color:#4A453E;padding:10px 12px;border:2px solid transparent;border-radius:12px;cursor:pointer}
 .kasse .haken input{width:20px;height:20px;flex:none;accent-color:var(--rot)}
@@ -190,14 +191,15 @@ footer{flex-wrap:wrap}
   <div>
     <h1>Reparier dein Meta-Tracking <em>selbst.</em></h1>
     <p class="gross">Du brauchst dafür keine Agentur. Du kopierst einen Prompt, Claude sagt dir, wo du klicken musst. Im Guide stecken die 10 Fehler, die du prüfen solltest, und ein Plan für 5 Tage.</p>
-    <a class="knopf" href="#kaufen">Zum Einführungspreis von 4,99 € holen</a>
+    <p class="statt gross"><b>Bis 15. Januar 4,99 €</b> <span>danach 19,99 €</span></p>
+    <a class="knopf" href="#kaufen">Jetzt für 4,99 € holen</a>
     <p class="klein">Den Guide zahlst du einmal. Claude ist nicht dabei.</p>
   </div>
   <div class="buehne" aria-hidden="true">
     <div class="blatt b1"><img src="bilder/p15.jpg" alt=""></div>
     <div class="blatt b2"><img src="bilder/p12.jpg" alt=""></div>
     <div class="blatt cover"><img src="bilder/cover.jpg" alt=""></div>
-    <div class="preis"><b>4,99 €</b><span>Einführungs-<br>preis</span></div>
+    <div class="preis"><b>4,99 €</b><span>nur bis<br>15. Januar</span></div>
   </div>
 </div>
 </div>
@@ -209,7 +211,7 @@ footer{flex-wrap:wrap}
     <div class="seite teuer"><h3>Du lässt es machen</h3><div class="summe" data-zahl="1692">1.692 €</div><p>im ersten Jahr</p>
       <ul><li><span>Einrichten, 6 Std. × 94 €</span><b>564 €</b></li><li><span>Prüfen, 12 × 1 Std.</span><b>1.128 €</b></li><li><span>Jeden Monat wieder</span><b>94 €</b></li></ul></div>
     <span class="gegen" aria-hidden="true">vs.</span>
-    <div class="seite selbst"><h3>Du machst es mit Claude</h3><div class="summe">4,99 €</div><p class="plus">Einführungspreis, einmalig</p>
+    <div class="seite selbst"><h3>Du machst es mit Claude</h3><div class="summe">4,99 €</div><p class="plus">bis 15. Januar, danach 19,99 €</p>
       <ul><li><span>Dieser Guide, einmalig</span><b>4,99 €</b></li><li><span>Einrichten und Prüfen</span><b>ca. 8 Std. selbst</b></li></ul><a class="knopf holen" href="#kaufen">Jetzt Guide holen</a></div>
   </div>
   <div class="agentur">
@@ -219,15 +221,14 @@ footer{flex-wrap:wrap}
   <p class="klein">Rechenbeispiel. 1.500 € im Monat nennt <a href="https://www.business-punk.com/was-kostet-eine-social-media-agentur-2026-ein-ehrlicher-blick-hinter-die-kulissen/">Business Punk</a> als Untergrenze für Ads-Betreuung. Beauftragen: 6 Stunden Einrichten plus 12 Mal 1 Stunde Prüfen zu 94 € (<a href="https://freelancermap.de/files/survey/freelancer-kompass-2026.pdf">Freelancer-Kompass 2026</a>, Marketing und Kommunikation). Die Stunden sind angenommen, auch deine 8. Der Guide hilft beim Tracking, er ersetzt keine komplette Betreuung. Claude ist nicht im Preis enthalten. Mögliche Tools (z. B. Server für die Conversion API) und Werbebudget kommen dazu.</p>
 </div></section>
 <section class="kauf" id="kaufen"><div class="b"><div class="karte">
-  <div class="links"><h2>Jetzt zum Einführungspreis von <em>4,99 €</em></h2>
+  <div class="links"><h2>Bis 15. Januar für <em>4,99 €</em></h2><p class="statt">Ab 16. Januar kostet der Guide 19,99 €.</p>
   <ul class="usp">
     <li><div><b>Gleich nach dem Bezahlen da</b><span>Du lädst die PDF direkt herunter</span></div></li>
     <li><div><b>10 typische Fehler</b><span>Zu jedem eine Anleitung und ein Test, ob er wirklich weg ist</span></div></li>
     <li><div><b>19 Prompts zum Kopieren</b><span>24 Seiten, mit einem Plan für 5 Tage</span></div></li>
     <li><div><b>Aus der Praxis</b><span>Von David Philipp, seit über 8 Jahren im Paid Social</span></div></li>
   </ul></div>
-  <div class="kasse"><span class="sofort">Einführungspreis</span><div class="zahl">4,99 €</div>
-  <p class="vergleich">Machen lassen kostet im Beispiel oben 1.692 € im ersten Jahr.</p>
+  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div><p class="statt"><b>Ab 16. Januar 19,99 €</b></p>
   <label class="haken"><input type="checkbox" data-zustimmung><span>Ich stimme zu, dass ihr sofort mit der Bereitstellung beginnt, also vor Ablauf der Widerrufsfrist. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere.</span></label>
   <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
   <p class="klein">Guide: Einmalzahlung, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
@@ -296,8 +297,7 @@ footer{flex-wrap:wrap}
     <li><div><b>19 Prompts zum Kopieren</b><span>24 Seiten, mit einem Plan für 5 Tage</span></div></li>
     <li><div><b>Aus der Praxis</b><span>Von David Philipp, seit über 8 Jahren im Paid Social</span></div></li>
   </ul></div>
-  <div class="kasse"><span class="sofort">Einführungspreis</span><div class="zahl">4,99 €</div>
-  <p class="vergleich">Machen lassen kostet im Beispiel oben 1.692 € im ersten Jahr.</p>
+  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div><p class="statt"><b>Ab 16. Januar 19,99 €</b></p>
   <label class="haken"><input type="checkbox" data-zustimmung><span>Ich stimme zu, dass ihr sofort mit der Bereitstellung beginnt, also vor Ablauf der Widerrufsfrist. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere.</span></label>
   <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
   <p class="klein">Guide: Einmalzahlung, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
