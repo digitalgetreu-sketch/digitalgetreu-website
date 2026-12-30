@@ -75,7 +75,11 @@ function update() {
   const y = Math.max(0, scrollY + vh * (.6 + .4 * p)) / RASTER, i = Math.min(ziel.length - 1, Math.floor(y)), j = Math.min(ziel.length - 1, i + 1);
   goal = still || p > .995 ? len : ziel[i] + (ziel[j] - ziel[i]) * (y - Math.floor(y));
   const line = still ? Infinity : scrollY + vh * (.78 + .22 * p);
-  items.forEach((e, n) => e.classList.toggle('an', hoehen[n] < line));
+  items.forEach((e, n) => {
+    const an = hoehen[n] < line;
+    if (an && !e.classList.contains('an')) zaehlen(e.querySelector('.riesig'));
+    e.classList.toggle('an', an);
+  });
   // Die drei Kreise schieben sich ineinander, dann zündet die Rakete
   if (kreise) {
     const q = still ? 1 : Math.max(0, Math.min(1, (vh * 1.02 - kreisBox.t + scrollY) / (vh * .3 + (kreisBox.b - kreisBox.t) * .55)));
@@ -84,6 +88,19 @@ function update() {
     rakete.classList.toggle('an', q > .93);
   }
   if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
+}
+
+// Große Zahlen in den Cases zählen einmal hoch
+function zaehlen(e) {
+  const m = e && !still && !e.dataset.fertig && e.textContent.match(/^(\+?)(\d+)(.*)$/);
+  if (!m) return;
+  e.dataset.fertig = 1;
+  const start = performance.now(), text = e.textContent;
+  requestAnimationFrame(function lauf(t) {
+    const q = Math.min(1, Math.max(0, (t - start) / 1100));
+    e.textContent = q < 1 ? m[1] + Math.round(m[2] * (1 - (1 - q) ** 4)) + m[3] : text;
+    if (q < 1) requestAnimationFrame(lauf);
+  });
 }
 
 // Gedämpfte Feder: beschleunigt und bremst weich, ohne zu überschwingen
