@@ -173,6 +173,7 @@ dialog b{font-size:25px;letter-spacing:-.02em;line-height:1.15;display:block;mar
  .inhalt{padding-top:20px}.chat{padding:18px 14px}.chat p{max-width:94%}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seiten{overflow-x:auto}}
+.stand .knopf{padding-left:14px;padding-right:14px;white-space:nowrap}
 .pvgl{display:grid;gap:8px;margin:0 0 20px;max-width:460px}.pvgl li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 18px;border-radius:14px;background:var(--glas);border:1px solid var(--rand);font-size:17px}.pvgl b{font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums}.pvgl .pguide{border-color:var(--gelb);background:rgba(255,179,0,.13)}.pvgl .pguide b{color:var(--gelb);font-size:26px}
 .statt{font-size:17px;font-weight:600}.kasse .statt{color:#4A453E;font-size:18px}.links .statt{margin-top:12px}.statt.gross{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:16px}.statt.gross b{color:var(--gelb)}
 .duell .seite.selbst .summe{font-size:clamp(32px,3.6vw,42px)}
@@ -188,10 +189,10 @@ footer{flex-wrap:wrap}
 <div class="b in">
   <div>
     <h1>Fixe und optimiere dein Meta-Tracking <em>mit Claude.</em></h1>
-    <p class="gross"><b>Ganz ohne teure Agentur.</b> Du kopierst einen Prompt und Claude sagt dir, wo du klicken musst.</p>
+    <p class="gross"><b>Ganz ohne teure Agentur.</b> Du kopierst einen Prompt, schickst einen Screenshot mit und Claude sagt dir, wo du klicken musst.</p>
     <ul class="pvgl"><li><span>Machen lassen (Beispiel)</span><b>1.692 €</b></li><li class="pguide"><span>Selbst mit dem Guide</span><b>4,99 €</b></li></ul>
-    <a class="knopf" href="#kaufen">Jetzt für 4,99 € holen</a>
-    <p class="klein">Bis 15. Januar, danach 19,99 €. Einmal zahlen, sofort laden. Claude ist nicht enthalten.</p>
+    <a class="knopf" href="#kaufen">Guide für 4,99 € holen</a>
+    <p class="klein">Bis 15. Januar, danach 19,99 €. Du zahlst einmal und lädst die PDF sofort herunter. Claude ist nicht enthalten.</p>
   </div>
   <div class="buehne" aria-hidden="true">
     <div class="blatt b1"><img src="bilder/p15.jpg" alt=""></div>
@@ -204,44 +205,44 @@ footer{flex-wrap:wrap}
 
 <main>
 <section class="kosten"><div class="b">
-  <h2>Machen lassen oder <em>selbst ran?</em></h2>
+  <h2>Machen lassen oder <em>selber machen?</em></h2>
   <div class="duell">
     <div class="seite teuer"><h3>Du lässt es machen</h3><div class="summe" data-zahl="1692">1.692 €</div><p>im ersten Jahr</p>
       <ul><li><span>Einrichten, 6 Std. × 94 €</span><b>564 €</b></li><li><span>Prüfen, 12 × 1 Std.</span><b>1.128 €</b></li><li><span>Jeden Monat wieder</span><b>94 €</b></li></ul></div>
     <span class="gegen" aria-hidden="true">vs.</span>
     <div class="seite selbst"><h3>Du machst es mit Claude</h3><div class="summe">4,99 €</div><p class="plus">bis 15. Januar, danach 19,99 €</p>
-      <ul><li><span>Dieser Guide, einmalig</span><b>4,99 €</b></li><li><span>Einrichten und Prüfen</span><b>ca. 8 Std. selbst</b></li></ul><a class="knopf holen" href="#kaufen">Jetzt Guide holen</a></div>
+      <ul><li><span>Dieser Guide, einmalig</span><b>4,99 €</b></li><li><span>Einrichten und Prüfen</span><b>ca. 8 Std. selbst</b></li></ul><a class="knopf holen" href="#kaufen">Guide für 4,99 € holen</a></div>
   </div>
   <div class="agentur">
     <div><label for="monat">Was zahlst du deiner Agentur im Monat? <output id="wert" for="monat">1.500 €</output></label><input id="monat" type="range" min="500" max="5000" step="100" value="1500"></div>
-    <p class="jahr"><b id="jahr">18.000 €</b><span>sind das im Jahr. Der Guide ersetzt keine Agentur. Das Tracking bekommst du aber selbst hin.</span></p>
+    <p class="jahr"><b id="jahr">18.000 €</b><span>sind das im Jahr. Eine Agentur ersetzt der Guide nicht. Dein Tracking kannst du damit aber selbst angehen.</span></p>
   </div>
   <p class="klein">Rechenbeispiel. 1.500 € im Monat nennt <a href="https://www.business-punk.com/was-kostet-eine-social-media-agentur-2026-ein-ehrlicher-blick-hinter-die-kulissen/">Business Punk</a> als Untergrenze für Ads-Betreuung. Beauftragen: 6 Stunden Einrichten plus 12 Mal 1 Stunde Prüfen zu 94 € (<a href="https://freelancermap.de/files/survey/freelancer-kompass-2026.pdf">Freelancer-Kompass 2026</a>, Marketing und Kommunikation). Die Stunden sind angenommen, auch deine 8. Der Guide hilft beim Tracking, er ersetzt keine komplette Betreuung. Claude ist nicht im Preis enthalten. Mögliche Tools (z. B. Server für die Conversion API) und Werbebudget kommen dazu.</p>
 </div></section>
 <section class="kauf" id="kaufen"><div class="b"><div class="karte">
-  <div class="links"><h2>Bis 15. Januar für <em>4,99 €</em></h2><p class="statt">Ab 16. Januar kostet der Guide 19,99 €.</p>
+  <div class="links"><h2>Hol dir den Guide <em>für 4,99 €</em></h2><p class="statt">Der Preis gilt bis 15. Januar. Danach kostet der Guide 19,99 €.</p>
   <ul class="usp">
-    <li><div><b>Gleich nach dem Bezahlen da</b><span>Du lädst die PDF direkt herunter</span></div></li>
-    <li><div><b>10 typische Fehler</b><span>Zu jedem eine Anleitung und ein Test, ob er wirklich weg ist</span></div></li>
-    <li><div><b>19 Prompts zum Kopieren</b><span>24 Seiten, mit einem Plan für 5 Tage</span></div></li>
-    <li><div><b>Aus der Praxis</b><span>Von David Philipp, seit über 8 Jahren im Paid Social</span></div></li>
+    <li><div><b>Sofort da</b><span>Nach dem Bezahlen lädst du die PDF gleich herunter</span></div></li>
+    <li><div><b>10 typische Fehler</b><span>Mit Anleitung und einem Test, ob der Fehler wirklich weg ist</span></div></li>
+    <li><div><b>19 Prompts zum Kopieren</b><span>Auf 24 Seiten, dazu ein Plan für 5 Tage</span></div></li>
+    <li><div><b>Aus der Praxis</b><span>Ich bin David und mache seit über 8 Jahren Paid Social</span></div></li>
   </ul></div>
   <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div><p class="statt"><b>Ab 16. Januar 19,99 €</b></p>
   <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
-  <p class="klein">Guide: Einmalzahlung, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
+  <p class="klein">Einmal zahlen, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
 </div></div></section>
 
 <section class="claude"><div class="b zwei">
   <div>
     <h2>So läuft das <em>mit Claude</em></h2>
-    <ol class="schritte"><li>Du kopierst den passenden Prompt</li><li>Du fügst ihn bei Claude ein und hängst einen Screenshot an</li><li>Claude sagt dir, was du als Nächstes anklickst</li></ol>
+    <ol class="schritte"><li>Du suchst dir den Prompt zu deinem Problem raus</li><li>Du gibst ihn Claude und hängst einen Screenshot an</li><li>Claude sagt dir Schritt für Schritt, was du anklickst</li></ol>
   </div>
   <div class="glas chat">
     <div class="kopf">Claude <small>Beispielverlauf</small></div>
-    <p class="du">Meta zählt bei mir vermutlich Käufe doppelt. Mein Shop läuft mit Shopify.</p>
-    <p class="ki">Öffne im Events Manager „Testevents“ und mach einen Testkauf. Schick mir dann einen Screenshot.</p>
+    <p class="du">Ich glaub, Meta zählt meine Käufe doppelt. Mein Shop läuft über Shopify.</p>
+    <p class="ki">Geh im Events Manager auf „Testevents“ und mach einen Testkauf. Schick mir dann einen Screenshot.</p>
     <p class="du">Hier. Da steht zweimal „Purchase“.</p>
-    <p class="ki">Dein Browser und dein Server schicken verschiedene Event-IDs, deshalb zählt Meta den Kauf doppelt. Das ändern wir jetzt.</p>
+    <p class="ki">Browser und Server schicken unterschiedliche Event-IDs. Deshalb zählt Meta den Kauf doppelt. Das ändern wir jetzt.</p>
     <div class="fertig">Jetzt zählt der Kauf nur einmal</div>
   </div>
 </div></section>
@@ -251,7 +252,7 @@ footer{flex-wrap:wrap}
   <ul class="probleme">
     <li>Meta sieht nur einen Teil deiner Käufe</li><li>Meta meldet mehr Käufe, als du hattest</li>
     <li>Der ROAS passt nicht zum Shop</li><li>Viele Leads, aber keiner kauft</li>
-    <li>Kampagnen hängen in der Lernphase</li><li>Der Pixel feuert vor der Einwilligung</li>
+    <li>Kampagnen hängen in der Lernphase</li><li>Der Pixel feuert, bevor jemand zustimmt</li>
   </ul></div>
   <div class="seiten" role="region" aria-label="Blick in den Guide"><div class="lauf">
     <img src="bilder/p6.jpg" alt="Seite 6: Schnell-Check" width="460" height="651"><img src="bilder/p7.jpg" alt="Seite 7: Claude einrichten" width="460" height="651"><img src="bilder/p12.jpg" alt="Seite 12: Ein Kauf zählt einmal" width="460" height="651"><img src="bilder/p15.jpg" alt="Seite 15: Nur passende Leads" width="460" height="651"><img src="bilder/p17.jpg" alt="Seite 17: Echte Käufer melden" width="460" height="651"><img src="bilder/p21.jpg" alt="Seite 21: In 5 Tagen durch" width="460" height="651">
@@ -260,15 +261,15 @@ footer{flex-wrap:wrap}
 
 <section class="check"><div class="b">
   <h2>Wo hakt es <em>bei dir?</em></h2>
-  <p class="gross">Zwei Minuten reichen. Hake nur ab, was du sicher weißt. „Keine Ahnung“ zählt als offen.</p>
+  <p class="gross">Dauert zwei Minuten. Hak nur ab, was du sicher weißt. Alles andere lässt du offen.</p>
   <div class="check-in">
-    <ul><li><label><input type="checkbox">Nach „Ablehnen“ sendet weder Pixel noch Server etwas</label></li><li><label><input type="checkbox">Jedes Event feuert beim Testen genau einmal</label></li><li><label><input type="checkbox">Meine Events kommen über Browser und Server an</label></li><li><label><input type="checkbox">Mein Testkauf wird als dedupliziert angezeigt</label></li><li><label><input type="checkbox">Wert und Währung stimmen mit dem Shop überein</label></li><li><label><input type="checkbox">Meine Event Match Quality hat keine offenen Empfehlungen</label></li><li><label><input type="checkbox">Nur passende Leads lösen die Conversion aus</label></li><li><label><input type="checkbox">Mein CRM meldet echte Ergebnisse an Meta zurück</label></li><li><label><input type="checkbox">Mein Event kommt oft genug, rund 50 pro Woche</label></li><li><label><input type="checkbox">Ich habe im letzten Monat einen Testkauf gemacht</label></li></ul>
-    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Gerade weißt du kaum, was deine Anzeigen bringen.</p><a class="knopf" href="#kaufen-unten">Ich will das reparieren</a></div>
+    <ul><li><label><input type="checkbox">Klickt jemand auf „Ablehnen“, senden Pixel und Server nichts</label></li><li><label><input type="checkbox">Beim Testen feuert jedes Event genau einmal</label></li><li><label><input type="checkbox">Meine Events kommen über Browser und Server an</label></li><li><label><input type="checkbox">Mein Testkauf wird als dedupliziert angezeigt</label></li><li><label><input type="checkbox">Wert und Währung stimmen mit dem Shop überein</label></li><li><label><input type="checkbox">Bei der Event Match Quality hat Meta keine Empfehlungen mehr für mich</label></li><li><label><input type="checkbox">Nur passende Leads zählen als Conversion</label></li><li><label><input type="checkbox">Mein CRM meldet Meta, was aus den Leads wird</label></li><li><label><input type="checkbox">Mein Event kommt oft genug rein, rund 50 Mal pro Woche</label></li><li><label><input type="checkbox">Ich habe im letzten Monat einen Testkauf gemacht</label></li></ul>
+    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Da ist noch viel offen. Schau dir erst das Tracking an, bevor du mehr Budget reinsteckst.</p><a class="knopf" href="#kaufen-unten">Guide für 4,99 € holen</a></div>
   </div>
 </div></section>
 <section class="kunden"><div class="b">
-  <h2>Meta braucht richtige Zahlen, <em>um gut zu liefern</em></h2>
-  <p class="gross">Was nicht ankommt, kann Meta nicht lernen. Deshalb richtest du mit dem Guide beide Wege ein, Pixel und Conversion API:</p>
+  <h2>Meta lernt nur aus dem, <em>was auch ankommt</em></h2>
+  <p class="gross">Mit dem Guide richtest du deshalb beide Wege ein, den Pixel und die Conversion API.</p>
   <div class="fluss">
     <div class="kasten">Dein Shop<small>Jemand kauft</small></div><i class="leitung" aria-hidden="true"></i>
     <div class="wege"><div class="kasten">Pixel<small>aus dem Browser</small></div><div class="kasten">Conversion API<small>vom Server</small></div></div><i class="leitung" aria-hidden="true"></i>
@@ -283,20 +284,20 @@ footer{flex-wrap:wrap}
 </div></section>
 
 
-<section class="faq"><div class="b"><h2>Was du vielleicht noch wissen willst</h2>
-  <details><summary>Brauche ich Technikwissen?</summary><p>Programmieren musst du nicht, solange es für dein System eine fertige Verbindung gibt. Den Rest erklärt dir Claude Klick für Klick.</p></details><details><summary>Brauche ich Claude Pro?</summary><p>Nein, der kostenlose Chat geht auch, er hat aber Nutzungsgrenzen. Ich empfehle trotzdem Claude Code, dafür brauchst du ein kostenpflichtiges Claude-Abo.</p></details><details><summary>Für welche Systeme ist der Guide?</summary><p>Für Shopify, WooCommerce, WordPress mit Formular, den Tag Manager und Metas Sofortformulare steht im Spickzettel, wo du anfängst.</p></details><details><summary>Wie bekomme ich den Guide?</summary><p>Nach dem Bezahlen landest du auf einer Danke-Seite. Dort lädst du die PDF herunter.</p></details><details><summary>Ist das Rechtsberatung?</summary><p>Nein, es ist eine technische Anleitung. Lass deine Einwilligung von jemandem prüfen, der sich mit Datenschutz auskennt.</p></details>
+<section class="faq"><div class="b"><h2>Noch Fragen?</h2>
+  <details><summary>Brauche ich Technikwissen?</summary><p>Programmieren musst du nicht, solange es für dein System eine fertige Verbindung gibt. Beim Rest hilft dir Claude Klick für Klick.</p></details><details><summary>Brauche ich Claude Pro?</summary><p>Nein, der kostenlose Chat geht auch, hat aber Nutzungsgrenzen. Ich selbst empfehle Claude Code, und dafür brauchst du ein bezahltes Claude-Abo.</p></details><details><summary>Für welche Systeme ist der Guide?</summary><p>Für Shopify, WooCommerce, WordPress mit Formular, den Tag Manager und die Sofortformulare von Meta. Im Spickzettel steht jeweils, wo du anfängst.</p></details><details><summary>Wie bekomme ich den Guide?</summary><p>Nach dem Bezahlen kommst du auf eine Danke-Seite und lädst dort die PDF herunter.</p></details><details><summary>Ist das Rechtsberatung?</summary><p>Nein, es ist eine technische Anleitung. Deine Cookie-Einwilligung sollte sich jemand ansehen, der sich mit Datenschutz auskennt.</p></details>
 </div></section>
 <section class="kauf" id="kaufen-unten"><div class="b"><div class="karte">
-  <div class="links"><h2>Hör auf zu raten, <em>ob Meta richtig zählt</em></h2>
+  <div class="links"><h2>Schluss mit Raten <em>beim Meta-Tracking</em></h2>
   <ul class="usp">
-    <li><div><b>Gleich nach dem Bezahlen da</b><span>Du lädst die PDF direkt herunter</span></div></li>
-    <li><div><b>10 typische Fehler</b><span>Zu jedem eine Anleitung und ein Test, ob er wirklich weg ist</span></div></li>
-    <li><div><b>19 Prompts zum Kopieren</b><span>24 Seiten, mit einem Plan für 5 Tage</span></div></li>
-    <li><div><b>Aus der Praxis</b><span>Von David Philipp, seit über 8 Jahren im Paid Social</span></div></li>
+    <li><div><b>Sofort da</b><span>Nach dem Bezahlen lädst du die PDF gleich herunter</span></div></li>
+    <li><div><b>10 typische Fehler</b><span>Mit Anleitung und einem Test, ob der Fehler wirklich weg ist</span></div></li>
+    <li><div><b>19 Prompts zum Kopieren</b><span>Auf 24 Seiten, dazu ein Plan für 5 Tage</span></div></li>
+    <li><div><b>Aus der Praxis</b><span>Ich bin David und mache seit über 8 Jahren Paid Social</span></div></li>
   </ul></div>
   <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">4,99 €</div><p class="statt"><b>Ab 16. Januar 19,99 €</b></p>
   <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
-  <p class="klein">Guide: Einmalzahlung, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
+  <p class="klein">Einmal zahlen, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
 </div></div></section>
 </main>
 <footer class="b"><a href="./">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a><a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Vertrag widerrufen</a></footer>
@@ -313,7 +314,7 @@ location.assign(KASSE);
 const haken = [...document.querySelectorAll('.check input')];
 const zaehle = () => { const ja = haken.filter((h) => h.checked).length, offen = 10 - ja; $('offen').textContent = offen;
   $('meter').style.width = offen * 10 + '%'; $('meter').style.background = ja >= 8 ? 'var(--gruen)' : ja >= 4 ? 'var(--gelb)' : 'var(--rot)';
-  $('urteil').textContent = ja === 10 ? 'Alles abgehakt. Sauber.' : ja >= 8 ? 'Sieht gut aus. Schau einmal im Monat wieder rein.' : ja >= 4 ? 'Da fehlt noch was. Fang beim obersten offenen Punkt an.' : 'Gerade weißt du kaum, was deine Anzeigen bringen.'; };
+  $('urteil').textContent = ja === 10 ? 'Alles abgehakt. Sauber.' : ja >= 8 ? 'Sieht gut aus. Schau einmal im Monat wieder rein.' : ja >= 4 ? 'Da fehlt noch was. Fang beim obersten offenen Punkt an.' : 'Da ist noch viel offen. Schau dir erst das Tracking an, bevor du mehr Budget reinsteckst.'; };
 haken.forEach((h) => h.addEventListener('change', zaehle)); zaehle();
 
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
