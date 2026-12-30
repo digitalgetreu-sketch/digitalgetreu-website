@@ -18,7 +18,7 @@ function build() {
   const dot = box($('.marke i')), sx = dot.l + 3, sy = dot.b - 9;
   let x = w - edge;
   let d = `M${sx} ${sy} C${sx + 10} ${sy + 44} ${sx + 70} ${sy + 42} ${sx + 130} ${sy + 42} L${x - 50} ${sy + 42} Q${x} ${sy + 42} ${x} ${sy + 92}`;
-  $$('main section').slice(1).forEach((s, i) => {
+  $$('main section:not(.nach)').slice(1).forEach((s, i) => {
     const g = box(s).t, n = x > w / 2 ? edge : w - edge, m = w / 2, dir = n > x ? 1 : -1, b = dir * R * 1.25;
     d += ` L${x} ${g - r}`;
     if (i % 2 === 0) { // mit Schlaufe

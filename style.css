@@ -62,6 +62,8 @@ footer span{margin-right:auto}
 .innen h3{margin:26px 0 6px;font-size:18px}.innen>div>:first-child{margin-top:0}
 .innen .gross{font-size:21px}.innen ul{list-style:disc;padding-left:20px}
 table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--linie);padding:9px 0}td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:16px}
+.weitere{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;margin:72px 0 28px}
+.case .umgesetzt em{font-size:clamp(24px,2.6vw,32px)}
 .quelle{font-size:14px;color:var(--leise);margin-top:14px}
 /* Unterseiten */
 .thema .kopf{padding-top:100px}.thema h1{font-size:clamp(40px,6.2vw,78px);margin-bottom:36px}
