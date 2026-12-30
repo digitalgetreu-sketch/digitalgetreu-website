@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta-Tracking-Guide mit Claude | digitalgetreu</title>
+<meta name="description" content="Meta-Tracking selbst reparieren: 10 Fehler, 19 fertige Prompts für Claude, 5-Tage-Plan. Als PDF für 4,99 €.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://digitalgetreu.de/tracking-guide.html">
+<meta property="og:title" content="Reparier dein Meta-Tracking selbst">
+<meta property="og:description" content="Der Guide mit 19 fertigen Prompts für Claude. Als PDF für 4,99 €.">
+<meta property="og:image" content="https://digitalgetreu.de/bilder/cover.jpg">
+<meta name="theme-color" content="#150A12">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--bg:#150A12;--w:#FFF8EF;--matt:#CDBFC4;--rot:#FF5A2F;--gelb:#FFB300;--gruen:#4FC3B0;--ink:#1C1A17;--rand:rgba(255,255,255,.2);--glas:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font:18px/1.55 Figtree,'Avenir Next','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}ul,ol{list-style:none}
+.b{max-width:1120px;margin:0 auto;padding:0 40px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:26px!important;z-index:2}
+.marke{font-weight:600;font-size:22px;text-decoration:none}.marke i{font-style:normal;color:var(--gelb)}
+h1,h2{font-weight:700;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,66px)}h2{font-size:clamp(36px,5vw,64px)}
+h1 em,h2 em{font-style:normal;color:var(--gruen)}
+.gross{font-size:clamp(19px,2vw,23px);line-height:1.45;color:var(--matt)}
+.knopf{display:inline-block;background:var(--gelb);color:var(--ink);line-height:1.2;font-family:inherit;font-size:20px;font-weight:700;text-decoration:none;padding:20px 32px;border-radius:60px;border:0;cursor:pointer;box-shadow:0 0 60px rgba(255,179,0,.38);transition:transform .15s}
+.knopf:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.klein{font-size:15px;color:var(--matt);line-height:1.45}
+section{padding:104px 0;position:relative}
+.glas{background:var(--glas);border:1px solid var(--rand);border-radius:30px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+
+/* Start */
+.start{padding:0 0 90px;background:radial-gradient(60% 70% at 88% 12%,rgba(79,195,176,.5),transparent 70%),radial-gradient(55% 60% at 2% 8%,rgba(255,90,47,.55),transparent 70%),radial-gradient(60% 60% at 70% 100%,rgba(196,30,110,.42),transparent 70%);overflow:clip}
+.start .in{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding-top:64px}
+.start .gross{margin:26px 0 34px;max-width:500px;color:var(--w)}
+.start .klein{margin-top:18px;color:var(--w)}
+.buehne{position:relative;height:560px;perspective:1400px}
+.blatt{position:absolute;width:300px;aspect-ratio:210/297;border-radius:16px;box-shadow:0 34px 70px rgba(0,0,0,.5);overflow:hidden}
+.blatt img{width:100%;height:100%;display:block;object-fit:cover}
+.buehne{--f:0;--weg:1}.blatt{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.b1{left:150px;top:6px;transform:translate(calc(var(--f)*var(--weg)*56px),calc(var(--f)*-8px)) rotate(calc(11deg + var(--f)*9deg))}
+.b2{left:92px;top:26px;transform:translate(calc(var(--f)*var(--weg)*14px),calc(var(--f)*-22px)) rotate(calc(3deg + var(--f)*2deg))}
+.cover{left:20px;top:52px;transform:translate(calc(var(--f)*var(--weg)*-46px),calc(var(--f)*4px)) rotate(calc(-6deg - var(--f)*6deg))}
+.preis{position:absolute;right:0;bottom:0;width:172px;height:172px;border-radius:50%;background:var(--gelb);color:var(--ink);display:flex;flex-direction:column;justify-content:center;text-align:center;transform:rotate(8deg);box-shadow:0 0 90px rgba(255,179,0,.55)}
+.preis b{font-size:46px;letter-spacing:-.05em;line-height:1}.preis span{font-weight:600;font-size:17px;margin-top:6px}
+
+/* Kosten */
+.kosten{background:var(--w);color:var(--ink)}
+.kosten h2{text-align:center}.kosten h2 em{color:#D43C14}
+.duell{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px;position:relative}
+.seite{border-radius:30px;padding:40px;display:flex;flex-direction:column;gap:6px}
+.teuer{background:#fff;border:2px solid #F3C9BB}
+.selbst{background:var(--bg);color:var(--w);box-shadow:0 34px 80px rgba(23,128,111,.45);border:2px solid var(--gruen)}
+.seite h3{font-size:22px;line-height:1.3}
+.summe{font-size:clamp(56px,7.6vw,104px);font-weight:700;letter-spacing:-.055em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.teuer .summe{color:#D43C14}.selbst .summe{color:var(--gelb)}
+.plus{font-size:21px;font-weight:700;color:var(--gruen)}
+.seite ul{margin-top:auto;padding-top:22px}
+.seite li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #EADFD2;font-size:17px}
+.selbst li{border-color:var(--rand)}.seite li b{white-space:nowrap}
+.gegen{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--gelb);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:19px;box-shadow:0 0 0 10px var(--w)}
+.agentur{margin-top:26px;border-radius:30px;background:#FBE4DC;padding:34px 40px;display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;align-items:center}
+.agentur label{font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.agentur output{font-size:26px;font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--rot);cursor:pointer}
+.jahr{text-align:right}.jahr b{display:block;font-size:clamp(50px,7vw,92px);letter-spacing:-.055em;line-height:1;color:#D43C14;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jahr span{font-weight:600;font-size:17px}
+.kosten :focus-visible{outline-color:var(--ink)}
+.kosten .klein{margin:26px auto 0;max-width:820px;color:#6E675E}
+
+/* Ablauf mit Claude */
+.claude{background:radial-gradient(50% 60% at 100% 42%,rgba(79,195,176,.36),transparent 70%),radial-gradient(45% 50% at 0 58%,rgba(255,90,47,.34),transparent 70%)}
+.zwei{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.schritte{counter-reset:s;margin-top:36px;display:grid;gap:22px}
+.schritte li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;font-size:21px;font-weight:600;align-items:center;line-height:1.3}
+.schritte li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--w);color:var(--ink);display:grid;place-items:center;font-weight:700}
+.chat{padding:24px;display:grid;gap:14px}
+.chat .kopf{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px;padding:0 4px 6px}
+.chat .kopf small{font-weight:400;font-size:15px;color:var(--matt)}
+.chat p{border-radius:22px;padding:15px 20px;max-width:88%;line-height:1.45}
+.du{background:var(--w);color:var(--ink);justify-self:end;border-bottom-right-radius:6px}
+.ki{background:rgba(12,5,10,.62);justify-self:start;border-bottom-left-radius:6px}
+.fertig{display:flex;gap:14px;align-items:center;font-weight:700;font-size:21px;padding:8px 4px 0}
+.fertig::before{content:'';width:22px;height:11px;border:solid #0F2B26;border-width:0 0 4px 4px;transform:rotate(-45deg);margin:0 11px 0 11px;box-shadow:none}
+.fertig{position:relative}.fertig::after{content:'';position:absolute;left:4px;width:44px;height:44px;border-radius:50%;background:var(--gruen);z-index:-1}
+.chat{isolation:isolate}
+.tippt>*:not(.kopf){opacity:0;transform:translateY(14px) scale(.96);transition:opacity .35s,transform .35s}
+.tippt>.da{opacity:1;transform:none}.tippt>.schreibt{opacity:1;transform:none;position:relative;color:transparent}
+.schreibt::after{content:'\25CF \25CF \25CF';position:absolute;left:20px;top:14px;font-size:12px;letter-spacing:3px;color:var(--matt);animation:punkte 1s ease-in-out infinite}
+@keyframes punkte{50%{opacity:.3}}
+
+/* Inhalt */
+.inhalt{padding-top:60px}
+.probleme{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:44px}
+.probleme li{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--rand);font-size:20px;font-weight:600;line-height:1.35}
+.probleme li::before{content:'';flex:none;width:12px;height:22px;border:solid var(--gruen);border-width:0 4px 4px 0;transform:rotate(42deg);margin:0 4px}
+.seiten{margin-top:52px;overflow:hidden;padding:10px 0 34px}
+.lauf{display:flex;width:max-content;animation:lauf 60s linear infinite}
+.seiten:hover .lauf{animation-play-state:paused}
+@keyframes lauf{to{transform:translateX(-50%)}}
+.seiten img{flex:none;width:184px;height:auto;margin-right:18px;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .25s}
+.seiten img:hover{transform:translateY(-8px) scale(1.04)}
+
+/* Kunden */
+.kunden{background:var(--w);color:var(--ink)}.kunden h2 em{color:#17806F}.kunden .gross,.kunden .klein{color:#6E675E}
+.kunden .gross{max-width:640px;margin-top:20px}
+.fluss{display:grid;grid-template-columns:1fr 46px 1.3fr 46px 1fr;align-items:center;margin-top:44px;background:var(--bg);color:var(--w);border-radius:28px;padding:30px}
+.kasten{border:1px solid var(--rand);background:var(--glas);border-radius:18px;padding:18px;text-align:center;font-weight:700;line-height:1.3}
+.kasten small{display:block;font-weight:400;color:var(--matt);font-size:15px}
+.wege{display:grid;gap:12px}
+.leitung{height:3px;background:repeating-linear-gradient(90deg,var(--gruen) 0 10px,transparent 10px 18px);animation:strom .9s linear infinite}
+@keyframes strom{to{background-position:18px 0}}
+.faelle{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.faelle li{background:var(--bg);color:var(--w);border-radius:24px;padding:28px;display:grid;gap:10px;align-content:start}
+.faelle img{height:44px;width:auto;max-width:150px;object-fit:contain;object-position:left}
+.faelle b{font-size:60px;letter-spacing:-.05em;line-height:1;color:var(--gelb)}
+.faelle strong{font-size:19px;line-height:1.3}.faelle p{font-size:16px;color:var(--matt);line-height:1.45}
+.kunden .klein{margin-top:26px;max-width:820px}
+
+/* Check */
+.check{background:radial-gradient(50% 55% at 100% 60%,rgba(79,195,176,.32),transparent 70%)}
+.check .gross{margin-top:18px}
+.check-in{display:grid;grid-template-columns:1.3fr .7fr;gap:34px;margin-top:36px;align-items:start}
+.check li label{display:flex;gap:16px;align-items:center;padding:15px 4px;border-top:1px solid var(--rand);font-size:18px;font-weight:600;line-height:1.35;cursor:pointer}
+.check input{flex:none;width:26px;height:26px;accent-color:var(--gruen);cursor:pointer}
+.stand{position:sticky;top:24px;padding:32px;display:grid;gap:18px;text-align:center}
+.stand b{display:block;font-size:96px;line-height:1;letter-spacing:-.06em;color:var(--gelb)}
+.meter{height:12px;border-radius:8px;background:var(--rand);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--rot);transition:width .3s,background .3s}
+
+/* FAQ */
+.faq .b{max-width:860px}.faq h2{margin-bottom:30px}
+.faq details{border-top:1px solid var(--rand)}
+.faq summary{cursor:pointer;padding:22px 0;font-size:21px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';color:var(--gelb);font-size:28px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq details p{padding:0 0 24px;color:var(--matt)}
+
+/* Kauf */
+.kauf{background:radial-gradient(60% 70% at 50% 50%,rgba(255,90,47,.5),transparent 72%),radial-gradient(45% 62% at 4% 30%,rgba(196,30,110,.45),transparent 72%)}
+.karte{display:grid;grid-template-columns:1fr 410px;background:var(--w);color:var(--ink);border-radius:32px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.55)}
+.karte .links{padding:48px}
+.karte h2{font-size:clamp(34px,4vw,52px)}.karte h2 em{color:var(--rot)}
+.usp{margin-top:30px;display:grid;gap:18px}
+.usp li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;line-height:1.35}
+.usp li::before{content:'\2713';width:30px;height:30px;border-radius:50%;background:#17806F;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.usp b{display:block;font-size:19px}.usp span{color:#6E675E;font-size:16px}
+.kasse{background:#fff;border-left:1px solid #EADFD2;padding:44px 38px;display:grid;gap:16px;align-content:center;justify-items:center;text-align:center}
+.sofort{background:#E3F4EF;color:#0F6355;font-weight:700;font-size:15px;padding:7px 16px;border-radius:40px}
+.zahl{font-size:96px;font-weight:700;letter-spacing:-.06em;line-height:.95}
+.vergleich{font-size:16px;color:#6E675E;line-height:1.4}
+.kasse .knopf{width:100%;background:var(--rot);color:#1C0B06;font-size:21px;padding:23px 20px;box-shadow:0 14px 34px rgba(255,90,47,.45)}
+.kasse :focus-visible{outline-color:var(--ink)}
+.kasse .klein{color:#6E675E}
+footer{display:flex;gap:26px;padding-bottom:40px!important;font-size:15px;color:var(--matt)}footer a:first-child{margin-right:auto}
+dialog{margin:auto;max-width:440px;border:0;border-radius:28px;padding:34px;background:var(--w);color:var(--ink)}dialog::backdrop{background:rgba(10,4,8,.75)}
+dialog b{font-size:25px;letter-spacing:-.02em;line-height:1.15;display:block;margin-bottom:12px}dialog button{margin-top:22px}
+@media(max-width:860px){
+ .b{padding:0 20px}section{padding:68px 0}.start{padding:0 0 60px}
+ .start .in{grid-template-columns:1fr;padding-top:36px;gap:34px}.start .gross{margin:18px 0 26px}
+ .start .knopf{width:100%;text-align:center}
+ .buehne{height:400px;width:335px;margin:0 auto}.blatt{width:220px}.b1{left:108px}.b2{left:64px;top:18px}.cover{left:8px;top:34px}
+ .buehne{--weg:.25}.preis{width:136px;height:136px;right:0}.preis b{font-size:36px}.preis span{font-size:14px}
+ .zwei,.check-in,.duell,.agentur{grid-template-columns:1fr}.zwei{gap:36px}.seite{padding:30px 22px}.gegen{position:static;translate:none;margin:-10px auto;z-index:1;width:54px;height:54px}.duell{gap:0;margin-top:32px}.agentur{padding:26px 22px}.jahr{text-align:left}.stand{position:static}.karte,.faelle{grid-template-columns:1fr}.karte .links{padding:32px 22px}.kasse{border-left:0;border-top:1px solid #EADFD2;padding:32px 22px}
+ .fluss{grid-template-columns:1fr;padding:18px;gap:0}.leitung{width:3px;height:30px;justify-self:center;background:repeating-linear-gradient(180deg,var(--gruen) 0 6px,transparent 6px 10px);animation:none}.probleme{grid-template-columns:1fr;margin-top:30px}
+ .probleme li{font-size:18px;padding:14px 0}.seiten{margin-top:34px}.seiten img{width:150px;margin-right:12px}
+ .inhalt{padding-top:20px}.chat{padding:18px 14px}.chat p{max-width:94%}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.seiten{overflow-x:auto}}
+.duell .seite.selbst .summe{font-size:clamp(32px,3.6vw,42px)}
+.kasse .haken{display:flex;gap:10px;text-align:left;font-size:13.5px;line-height:1.45;color:#4A453E;padding:10px 12px;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.kasse .haken input{width:20px;height:20px;flex:none;accent-color:var(--rot)}
+.kasse .haken.fehlt{border-color:#C4432B;background:#FDEDE8}
+.kasse .klein a{color:inherit}
+footer{flex-wrap:wrap}
+.duell .seite.selbst{display:flex;flex-direction:column}
+.duell .seite .holen{margin-top:auto;align-self:stretch;text-align:center}
+</style>
+</head>
+<body>
+<div class="start">
+<header class="b"><a class="marke" href="./">digitalgetreu<i>.</i></a></header>
+<div class="b in">
+  <div>
+    <h1>Reparier dein Meta-Tracking <em>selbst.</em></h1>
+    <p class="gross">Du brauchst dafür keine Agentur. Du kopierst einen Prompt, Claude sagt dir, wo du klicken musst. Im Guide stecken die 10 Fehler, die du prüfen solltest, und ein Plan für 5 Tage.</p>
+    <a class="knopf" href="#kaufen">Zum Einführungspreis von 4,99 € holen</a>
+    <p class="klein">Den Guide zahlst du einmal. Claude ist nicht dabei.</p>
+  </div>
+  <div class="buehne" aria-hidden="true">
+    <div class="blatt b1"><img src="bilder/p15.jpg" alt=""></div>
+    <div class="blatt b2"><img src="bilder/p12.jpg" alt=""></div>
+    <div class="blatt cover"><img src="bilder/cover.jpg" alt=""></div>
+    <div class="preis"><b>4,99 €</b><span>Einführungs-<br>preis</span></div>
+  </div>
+</div>
+</div>
+
+<main>
+<section class="kosten"><div class="b">
+  <h2>Machen lassen oder <em>selbst ran?</em></h2>
+  <div class="duell">
+    <div class="seite teuer"><h3>Du lässt es machen</h3><div class="summe" data-zahl="1692">1.692 €</div><p>im ersten Jahr</p>
+      <ul><li><span>Einrichten, 6 Std. × 94 €</span><b>564 €</b></li><li><span>Prüfen, 12 × 1 Std.</span><b>1.128 €</b></li><li><span>Jeden Monat wieder</span><b>94 €</b></li></ul></div>
+    <span class="gegen" aria-hidden="true">vs.</span>
+    <div class="seite selbst"><h3>Du machst es mit Claude</h3><div class="summe">4,99 €</div><p class="plus">Einführungspreis, einmalig</p>
+      <ul><li><span>Dieser Guide, einmalig</span><b>4,99 €</b></li><li><span>Einrichten und Prüfen</span><b>ca. 8 Std. selbst</b></li></ul><a class="knopf holen" href="#kaufen">Jetzt Guide holen</a></div>
+  </div>
+  <div class="agentur">
+    <div><label for="monat">Was zahlst du deiner Agentur im Monat? <output id="wert" for="monat">1.500 €</output></label><input id="monat" type="range" min="500" max="5000" step="100" value="1500"></div>
+    <p class="jahr"><b id="jahr">18.000 €</b><span>sind das im Jahr. Der Guide ersetzt keine Agentur. Das Tracking bekommst du aber selbst hin.</span></p>
+  </div>
+  <p class="klein">Rechenbeispiel. 1.500 € im Monat nennt <a href="https://www.business-punk.com/was-kostet-eine-social-media-agentur-2026-ein-ehrlicher-blick-hinter-die-kulissen/">Business Punk</a> als Untergrenze für Ads-Betreuung. Beauftragen: 6 Stunden Einrichten plus 12 Mal 1 Stunde Prüfen zu 94 € (<a href="https://freelancermap.de/files/survey/freelancer-kompass-2026.pdf">Freelancer-Kompass 2026</a>, Marketing und Kommunikation). Die Stunden sind angenommen, auch deine 8. Der Guide hilft beim Tracking, er ersetzt keine komplette Betreuung. Claude ist nicht im Preis enthalten. Mögliche Tools (z. B. Server für die Conversion API) und Werbebudget kommen dazu.</p>
+</div></section>
+<section class="kauf" id="kaufen"><div class="b"><div class="karte">
+  <div class="links"><h2>Jetzt zum Einführungspreis von <em>4,99 €</em></h2>
+  <ul class="usp">
+    <li><div><b>Gleich nach dem Bezahlen da</b><span>Du lädst die PDF direkt herunter</span></div></li>
+    <li><div><b>10 typische Fehler</b><span>Zu jedem eine Anleitung und ein Test, ob er wirklich weg ist</span></div></li>
+    <li><div><b>19 Prompts zum Kopieren</b><span>24 Seiten, mit einem Plan für 5 Tage</span></div></li>
+    <li><div><b>Aus der Praxis</b><span>Von David Philipp, seit über 8 Jahren im Paid Social</span></div></li>
+  </ul></div>
+  <div class="kasse"><span class="sofort">Einführungspreis</span><div class="zahl">4,99 €</div>
+  <p class="vergleich">Machen lassen kostet im Beispiel oben 1.692 € im ersten Jahr.</p>
+  <label class="haken"><input type="checkbox" data-zustimmung><span>Ich stimme zu, dass ihr sofort mit der Bereitstellung beginnt, also vor Ablauf der Widerrufsfrist. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere.</span></label>
+  <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
+  <p class="klein">Guide: Einmalzahlung, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
+</div></div></section>
+
+<section class="claude"><div class="b zwei">
+  <div>
+    <h2>So läuft das <em>mit Claude</em></h2>
+    <ol class="schritte"><li>Du kopierst den passenden Prompt</li><li>Du fügst ihn bei Claude ein und hängst einen Screenshot an</li><li>Claude sagt dir, was du als Nächstes anklickst</li></ol>
+  </div>
+  <div class="glas chat">
+    <div class="kopf">Claude <small>Beispielverlauf</small></div>
+    <p class="du">Meta zählt bei mir vermutlich Käufe doppelt. Mein Shop läuft mit Shopify.</p>
+    <p class="ki">Öffne im Events Manager „Testevents“ und mach einen Testkauf. Schick mir dann einen Screenshot.</p>
+    <p class="du">Hier. Da steht zweimal „Purchase“.</p>
+    <p class="ki">Dein Browser und dein Server schicken verschiedene Event-IDs, deshalb zählt Meta den Kauf doppelt. Das ändern wir jetzt.</p>
+    <div class="fertig">Jetzt zählt der Kauf nur einmal</div>
+  </div>
+</div></section>
+
+<section class="inhalt">
+  <div class="b"><h2>Kommt dir das bekannt vor?</h2>
+  <ul class="probleme">
+    <li>Meta sieht nur einen Teil deiner Käufe</li><li>Meta meldet mehr Käufe, als du hattest</li>
+    <li>Der ROAS passt nicht zum Shop</li><li>Viele Leads, aber keiner kauft</li>
+    <li>Kampagnen hängen in der Lernphase</li><li>Der Pixel feuert vor der Einwilligung</li>
+  </ul></div>
+  <div class="seiten" role="region" aria-label="Blick in den Guide"><div class="lauf">
+    <img src="bilder/p6.jpg" alt="Seite 6: Schnell-Check" width="460" height="651"><img src="bilder/p7.jpg" alt="Seite 7: Claude einrichten" width="460" height="651"><img src="bilder/p12.jpg" alt="Seite 12: Ein Kauf zählt einmal" width="460" height="651"><img src="bilder/p15.jpg" alt="Seite 15: Nur passende Leads" width="460" height="651"><img src="bilder/p17.jpg" alt="Seite 17: Echte Käufer melden" width="460" height="651"><img src="bilder/p21.jpg" alt="Seite 21: In 5 Tagen durch" width="460" height="651">
+  </div></div>
+</section>
+
+<section class="check"><div class="b">
+  <h2>Wo hakt es <em>bei dir?</em></h2>
+  <p class="gross">Zwei Minuten reichen. Hake nur ab, was du sicher weißt. „Keine Ahnung“ zählt als offen.</p>
+  <div class="check-in">
+    <ul><li><label><input type="checkbox">Nach „Ablehnen“ sendet weder Pixel noch Server etwas</label></li><li><label><input type="checkbox">Jedes Event feuert beim Testen genau einmal</label></li><li><label><input type="checkbox">Meine Events kommen über Browser und Server an</label></li><li><label><input type="checkbox">Mein Testkauf wird als dedupliziert angezeigt</label></li><li><label><input type="checkbox">Wert und Währung stimmen mit dem Shop überein</label></li><li><label><input type="checkbox">Meine Event Match Quality hat keine offenen Empfehlungen</label></li><li><label><input type="checkbox">Nur passende Leads lösen die Conversion aus</label></li><li><label><input type="checkbox">Mein CRM meldet echte Ergebnisse an Meta zurück</label></li><li><label><input type="checkbox">Mein Event kommt oft genug, rund 50 pro Woche</label></li><li><label><input type="checkbox">Ich habe im letzten Monat einen Testkauf gemacht</label></li></ul>
+    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Gerade weißt du kaum, was deine Anzeigen bringen.</p><a class="knopf" href="#kaufen-unten">Ich will das reparieren</a></div>
+  </div>
+</div></section>
+<section class="kunden"><div class="b">
+  <h2>Meta braucht richtige Zahlen, <em>um gut zu liefern</em></h2>
+  <p class="gross">Was nicht ankommt, kann Meta nicht lernen. Deshalb richtest du mit dem Guide beide Wege ein, Pixel und Conversion API:</p>
+  <div class="fluss">
+    <div class="kasten">Dein Shop<small>Jemand kauft</small></div><i class="leitung" aria-hidden="true"></i>
+    <div class="wege"><div class="kasten">Pixel<small>aus dem Browser</small></div><div class="kasten">Conversion API<small>vom Server</small></div></div><i class="leitung" aria-hidden="true"></i>
+    <div class="kasten">Meta<small>gleiche Event-ID: 1 Kauf statt 2</small></div>
+  </div>
+  <ul class="faelle">
+    <li><img src="logos/joy.png" alt="JOY Naturals"><b>+119 %</b><strong>Netto-Umsatz im Onlineshop</strong><p>Neukunden +249 %, Kosten pro Neukunde −39 %.<br>August 2026 gegenüber August 2025, alle Kanäle.</p></li>
+    <li><img src="logos/kidsmood.png" alt="Kidsmood"><b>+50 %</b><strong>ROAS auf Meta</strong><p>34 % mehr Käufe mit 16 % weniger Budget.<br>September bis November 2026 gegenüber 2025.</p></li>
+    <li><img src="logos/yaadu.png" alt="YAADU"><b>+56 %</b><strong>Werbebudget bei stabilem ROAS</strong><p>Meta-Umsatz +55 %, Käufe +43 %.<br>Herbst gegenüber Sommer 2026, Herbst ist saisonal stärker.</p></li>
+  </ul>
+  <p class="klein">Zahlen aus meiner laufenden Kundenbetreuung (Creatives, Kampagnen, Budget), Quellen: Klar bzw. Meta Ads Manager. Sie sind nicht allein durch Tracking oder diesen Guide entstanden und kein Versprechen für dein Konto.</p>
+</div></section>
+
+
+<section class="faq"><div class="b"><h2>Was du vielleicht noch wissen willst</h2>
+  <details><summary>Brauche ich Technikwissen?</summary><p>Programmieren musst du nicht, solange es für dein System eine fertige Verbindung gibt. Den Rest erklärt dir Claude Klick für Klick.</p></details><details><summary>Brauche ich Claude Pro?</summary><p>Nein, der kostenlose Chat geht auch, er hat aber Nutzungsgrenzen. Ich empfehle trotzdem Claude Code, dafür brauchst du ein kostenpflichtiges Claude-Abo.</p></details><details><summary>Für welche Systeme ist der Guide?</summary><p>Für Shopify, WooCommerce, WordPress mit Formular, den Tag Manager und Metas Sofortformulare steht im Spickzettel, wo du anfängst.</p></details><details><summary>Wie bekomme ich den Guide?</summary><p>Nach dem Bezahlen landest du auf einer Danke-Seite. Dort lädst du die PDF herunter.</p></details><details><summary>Ist das Rechtsberatung?</summary><p>Nein, es ist eine technische Anleitung. Lass deine Einwilligung von jemandem prüfen, der sich mit Datenschutz auskennt.</p></details>
+</div></section>
+<section class="kauf" id="kaufen-unten"><div class="b"><div class="karte">
+  <div class="links"><h2>Hör auf zu raten, <em>ob Meta richtig zählt</em></h2>
+  <ul class="usp">
+    <li><div><b>Gleich nach dem Bezahlen da</b><span>Du lädst die PDF direkt herunter</span></div></li>
+    <li><div><b>10 typische Fehler</b><span>Zu jedem eine Anleitung und ein Test, ob er wirklich weg ist</span></div></li>
+    <li><div><b>19 Prompts zum Kopieren</b><span>24 Seiten, mit einem Plan für 5 Tage</span></div></li>
+    <li><div><b>Aus der Praxis</b><span>Von David Philipp, seit über 8 Jahren im Paid Social</span></div></li>
+  </ul></div>
+  <div class="kasse"><span class="sofort">Einführungspreis</span><div class="zahl">4,99 €</div>
+  <p class="vergleich">Machen lassen kostet im Beispiel oben 1.692 € im ersten Jahr.</p>
+  <label class="haken"><input type="checkbox" data-zustimmung><span>Ich stimme zu, dass ihr sofort mit der Bereitstellung beginnt, also vor Ablauf der Widerrufsfrist. Mir ist bekannt, dass ich damit mein Widerrufsrecht verliere.</span></label>
+  <button class="knopf" type="button" data-kauf>Guide für 4,99 € holen</button>
+  <p class="klein">Guide: Einmalzahlung, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
+</div></div></section>
+</main>
+<footer class="b"><a href="./">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a><a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Vertrag widerrufen</a></footer>
+
+<script>
+const $ = (id) => document.getElementById(id), euro = (n) => n.toLocaleString('de-DE') + ' €';
+const rechne = () => { const m = +$('monat').value; $('wert').textContent = euro(m); $('jahr').textContent = euro(m * 12); };
+$('monat').addEventListener('input', rechne); rechne();
+// Stripe-Zahlungslink. (live)
+const KASSE = 'https://buy.stripe.com/28E3cx9fv5Rb1fn4Zb57W0l';
+document.querySelectorAll('[data-kauf]').forEach((k) => k.addEventListener('click', () => {
+const haken = k.closest('.kasse').querySelector('[data-zustimmung]');
+if (!haken.checked) { haken.closest('.haken').classList.add('fehlt'); haken.focus(); return; }
+// Zeitpunkt der Zustimmung wandert mit in den Stripe-Kauf
+location.assign(KASSE + '?client_reference_id=zustimmung_' + Math.floor(Date.now() / 1000));
+}));
+const haken = [...document.querySelectorAll('.check input')];
+const zaehle = () => { const ja = haken.filter((h) => h.checked).length, offen = 10 - ja; $('offen').textContent = offen;
+  $('meter').style.width = offen * 10 + '%'; $('meter').style.background = ja >= 8 ? 'var(--gruen)' : ja >= 4 ? 'var(--gelb)' : 'var(--rot)';
+  $('urteil').textContent = ja === 10 ? 'Alles abgehakt. Sauber.' : ja >= 8 ? 'Sieht gut aus. Schau einmal im Monat wieder rein.' : ja >= 4 ? 'Da fehlt noch was. Fang beim obersten offenen Punkt an.' : 'Gerade weißt du kaum, was deine Anzeigen bringen.'; };
+haken.forEach((h) => h.addEventListener('change', zaehle)); zaehle();
+
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!ruhig) {
+  // Stapel: klappt beim Scrollen und beim Drüberfahren auf
+  const buehne = document.querySelector('.buehne'); let drueber = false;
+  // ab dem Moment, in dem der Stapel im Blick ist, klappt er über 220 px Scrollweg auf
+  const ab = () => Math.min(buehne.getBoundingClientRect().top + scrollY, innerHeight * .6);
+  const klapp = () => buehne.style.setProperty('--f', drueber ? 1 : Math.max(0, Math.min(1, (ab() - buehne.getBoundingClientRect().top) / 220)).toFixed(3));
+  addEventListener('scroll', klapp, { passive: true });
+  buehne.addEventListener('pointerenter', () => { drueber = true; klapp(); });
+  buehne.addEventListener('pointerleave', () => { drueber = false; klapp(); });
+  klapp();
+  // Laufband: Seiten so oft anhängen, dass keine Lücke entsteht
+  const band = document.querySelector('.lauf'), satz = [...band.children];
+  for (let i = 0; i < 3; i++) satz.forEach((b) => { const k = b.cloneNode(); k.alt = ''; band.append(k); });
+  // Chat: Nachrichten nacheinander, Claude "tippt" vorher, danach von vorn
+  const chat = document.querySelector('.chat'), teile = [...chat.querySelectorAll(':scope > :not(.kopf)')]; chat.classList.add('tippt');
+  const warte = (ms) => new Promise((f) => setTimeout(f, ms));
+  let sichtbar = false, laeuft = false;
+  new IntersectionObserver(async (e) => {
+    sichtbar = e[0].isIntersecting;
+    if (!sichtbar || laeuft) return; laeuft = true;
+    while (sichtbar) {
+      teile.forEach((m) => m.classList.remove('da', 'schreibt')); await warte(500);
+      for (const m of teile) {
+        if (m.classList.contains('ki')) { m.classList.add('schreibt'); await warte(1200); m.classList.remove('schreibt'); }
+        m.classList.add('da'); await warte(900);
+      }
+      await warte(5000);
+    }
+    laeuft = false;
+  }, { threshold: .25 }).observe(chat);
+  // Summen zählen hoch, sobald sie sichtbar sind
+  new IntersectionObserver((e, o) => e.forEach((x) => {
+    if (!x.isIntersecting) return; o.unobserve(x.target);
+    const ziel = +x.target.dataset.zahl, start = Date.now();
+    const lauf = setInterval(() => { const a = Math.min(1, (Date.now() - start) / 900); x.target.textContent = euro(Math.round(ziel * (1 - (1 - a) ** 3))); if (a === 1) clearInterval(lauf); }, 30);
+  }), { threshold: .6 }).observe(document.querySelector('[data-zahl]'));
+}
+</script>
+</body>
+</html>
