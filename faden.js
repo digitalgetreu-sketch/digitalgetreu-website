@@ -5,7 +5,9 @@ const svg = $('#faden'), path = svg.querySelector('path'), tip = svg.querySelect
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const items = $$('main h2, main .gross, summary, .liste li, .schritte li, .raster li, .punkte li, dl > *, .kontakt a').filter((e) => !e.closest('.hero, .innen'));
 const kreise = $('.kreise'), rakete = $('.rakete'), teile = $$('.kreise [data-weg]');
-let len = 0, cur = 0, goal = 0, table = [], running = false, last = 0;
+let len = 0, cur = 0, goal = 0, tempo = 0, running = false, last = 0;
+let punkte = [], stuecke = [], ziel = [], hoehen = [], kreisBox = null, seite = 0;
+const FEIN = 3, STUECK = 120, RASTER = 4; // Punktabstand, Punkte je Teilstück, Raster der Scroll-Tabelle
 
 const box = (e) => { const r = e.getBoundingClientRect(); return {l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY}; };
 
@@ -24,49 +26,100 @@ function build() {
     } else d += ` C${x} ${g} ${(x + m) / 2} ${g} ${m} ${g} S${n} ${g} ${n} ${g + r}`;
     x = n;
   });
-  const mail = box($('.kontakt a')), y = mail.b + 2;
+  // Höhe über den Absatz messen: der Link selbst ist vor dem Einblenden noch 16px verschoben
+  const mail = box($('.kontakt a')), y = box($('.kontakt')).t + $('.kontakt a').offsetHeight + 2;
   const links = x < w / 2;
   d += ` L${x} ${y - 40} Q${x} ${y} ${links ? x + 40 : x - 40} ${y} L${links ? mail.r : mail.l} ${y}`;
   path.setAttribute('d', d);
   len = path.getTotalLength();
-  path.style.strokeDasharray = len;
-  // Tabelle: bis zu welcher Seitenhöhe reicht der Faden bei welcher Länge
-  table = [];
-  let max = 0;
-  for (let l = 0; l <= len; l += 12) { max = Math.max(max, path.getPointAtLength(l).y); table.push([max, l]); }
+  punkte = [];
+  for (let l = 0; l < len; l += FEIN) punkte.push(path.getPointAtLength(l));
+  punkte.push(path.getPointAtLength(len));
+  // Sichtbar sind kurze Teilstücke: pro Bild wird nur das aktive neu gezeichnet, nicht die ganze Seite
+  svg.querySelectorAll('.stueck').forEach((e) => e.remove());
+  stuecke = [];
+  for (let a = 0; a < punkte.length - 1; a += STUECK) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    e.setAttribute('class', 'stueck');
+    e.setAttribute('d', 'M' + punkte.slice(a, a + STUECK + 1).map((q) => q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join('L'));
+    svg.insertBefore(e, tip);
+    const l = e.getTotalLength();
+    e.style.strokeDasharray = l + ' ' + (l + 20);
+    stuecke.push({e, l, stand: -1});
+  }
+  // Tabelle Seitenhöhe -> Fadenlänge, geglättet: Kurven und Schlaufen verteilen sich auf mehr Scrollweg
+  seite = document.documentElement.scrollHeight;
+  let max = 0, k = 0;
+  ziel = [];
+  for (let y = 0; y <= seite; y += RASTER) {
+    while (k < punkte.length && (max = Math.max(max, punkte[k].y)) <= y) k++;
+    ziel.push(Math.min(len, k * FEIN));
+  }
+  for (let n = 0; n < 3; n++) ziel = glatt(ziel, 18);
+  hoehen = items.map((e) => box(e).t);
+  kreisBox = kreise && box(kreise);
+  cur = Math.min(cur, len);
   update();
+  if (!running) zeichnen();
+}
+
+// Gleitender Mittelwert über 2r+1 Werte
+function glatt(a, r) {
+  const n = a.length, sum = [0];
+  a.forEach((v, i) => sum.push(sum[i] + v));
+  return a.map((_, i) => { const q = Math.min(r, i, n - 1 - i); return (sum[i + q + 1] - sum[i - q]) / (2 * q + 1); });
 }
 
 function update() {
-  const vh = innerHeight, end = document.documentElement.scrollHeight - vh, p = end > 0 ? Math.min(1, scrollY / end) : 1;
-  const y = scrollY + vh * (.6 + .4 * p);
-  let lo = 0, hi = table.length - 1;
-  while (lo < hi) { const m = (lo + hi + 1) >> 1; table[m][0] <= y ? lo = m : hi = m - 1; }
-  goal = still || p > .995 ? len : table[lo][1];
+  const vh = innerHeight, end = seite - vh, p = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 1;
+  const y = Math.max(0, scrollY + vh * (.6 + .4 * p)) / RASTER, i = Math.min(ziel.length - 1, Math.floor(y)), j = Math.min(ziel.length - 1, i + 1);
+  goal = still || p > .995 ? len : ziel[i] + (ziel[j] - ziel[i]) * (y - Math.floor(y));
   const line = still ? Infinity : scrollY + vh * (.78 + .22 * p);
-  items.forEach((e) => e.classList.toggle('an', box(e).t < line));
+  items.forEach((e, n) => e.classList.toggle('an', hoehen[n] < line));
   // Die drei Kreise schieben sich ineinander, dann zündet die Rakete
-  const k = kreise.getBoundingClientRect(), q = still ? 1 : Math.max(0, Math.min(1, (vh * 1.02 - k.top) / (vh * .3 + k.height * .55)));
-  const weg = (1 - q) ** 2;
-  teile.forEach((t) => { const [a, b] = t.dataset.weg.split(','); t.setAttribute('transform', `translate(${a * weg} ${b * weg})`); });
-  rakete.classList.toggle('an', q > .93);
+  if (kreise) {
+    const q = still ? 1 : Math.max(0, Math.min(1, (vh * 1.02 - kreisBox.t + scrollY) / (vh * .3 + (kreisBox.b - kreisBox.t) * .55)));
+    const weg = (1 - q) ** 2;
+    teile.forEach((t) => { const [a, b] = t.dataset.weg.split(','); t.setAttribute('transform', `translate(${a * weg} ${b * weg})`); });
+    rakete.classList.toggle('an', q > .93);
+  }
   if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
 }
 
+// Gedämpfte Feder: beschleunigt und bremst weich, ohne zu überschwingen
 function frame(now) {
-  const dt = Math.min(250, now - last || 16);
+  const dt = last ? Math.min(.25, (now - last) / 1000) : 1 / 60, w = 9;
   last = now;
-  cur = still ? goal : cur + (goal - cur) * (1 - Math.exp(-dt / 170));
-  if (Math.abs(goal - cur) < .5) cur = goal;
-  path.style.strokeDashoffset = len - cur;
-  const pt = path.getPointAtLength(cur);
-  tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
-  svg.classList.toggle('ziel', cur === len);
+  const d = cur - goal, t = (tempo + w * d) * dt, e = Math.exp(-w * dt);
+  cur = Math.max(0, Math.min(len, goal + (d + t) * e));
+  tempo = (tempo - w * t) * e;
+  if (still || (Math.abs(goal - cur) < .3 && Math.abs(tempo) < 4)) { cur = goal; tempo = 0; }
+  zeichnen();
   running = cur !== goal;
   if (running) requestAnimationFrame(frame);
+}
+
+function zeichnen() {
+  stuecke.forEach((s, i) => {
+    const an = Math.max(0, Math.min(s.l, cur - i * STUECK * FEIN));
+    if (an === s.stand) return;
+    s.stand = an;
+    s.e.style.strokeDashoffset = s.l - an;
+    s.e.style.visibility = an > 0 ? 'visible' : 'hidden';
+  });
+  const f = cur / FEIN, a = punkte[Math.min(punkte.length - 1, Math.floor(f))], b = punkte[Math.min(punkte.length - 1, Math.floor(f) + 1)], m = f - Math.floor(f);
+  tip.setAttribute('cx', a.x + (b.x - a.x) * m); tip.setAttribute('cy', a.y + (b.y - a.y) * m);
+  svg.classList.toggle('ziel', cur === len);
 }
 
 document.documentElement.classList.add('js');
 addEventListener('scroll', update, {passive: true});
 new ResizeObserver(build).observe($('main'));
 addEventListener('resize', build);
+// Link von einer Unterseite auf einen Case: gleich aufklappen
+const oeffnen = () => {
+  const c = location.hash.startsWith('#case-') && document.getElementById(location.hash.slice(1));
+  if (c) { c.open = true; c.scrollIntoView(); }
+};
+addEventListener('hashchange', oeffnen);
+oeffnen();

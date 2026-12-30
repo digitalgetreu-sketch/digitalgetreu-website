@@ -7,6 +7,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--sans);position:relative;overflow-x:hidden}
 #faden{position:absolute;left:0;top:0;width:100%;pointer-events:none;fill:none;stroke:var(--rot);stroke-width:4;stroke-linecap:round}
+#faden>path:first-child{visibility:hidden}
 header,main,footer{position:relative;max-width:1080px;margin:0 auto;padding-left:40px;padding-right:40px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
 a{color:inherit}
@@ -62,6 +63,16 @@ footer span{margin-right:auto}
 .innen .gross{font-size:21px}.innen ul{list-style:disc;padding-left:20px}
 table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--linie);padding:9px 0}td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:16px}
 .quelle{font-size:14px;color:var(--leise);margin-top:14px}
+/* Unterseiten */
+.thema .kopf{padding-top:100px}.thema h1{font-size:clamp(40px,6.2vw,78px);margin-bottom:36px}
+.thema h1 em{padding-bottom:.08em}
+.thema section>p:not(.gross,.kontakt),.fragen p{max-width:720px;margin-bottom:16px}
+.fragen h3{font-size:22px;margin:30px 0 6px}.fragen h3:first-child{margin-top:0}
+.themen a{text-decoration-color:var(--rot);text-underline-offset:5px;text-decoration-thickness:2px}
+.karte{display:grid;gap:18px;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:34px 0}
+.karte strong{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
+.karte .kpis{max-width:620px}.karte .quelle{margin:0}
+.link{font-weight:600;text-decoration-color:var(--rot);text-underline-offset:5px}
 /* Bewegung: der Faden schaltet die Inhalte ein (nur mit JavaScript) */
 #faden circle{fill:var(--rot);stroke:none;transform-box:fill-box;transform-origin:center}
 #faden.ziel circle{animation:puls 1.6s ease-in-out infinite}
