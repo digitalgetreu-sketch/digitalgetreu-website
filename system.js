@@ -63,3 +63,30 @@
   new ResizeObserver(groesse).observe(feld);
   groesse(); io.observe(feld);
 })();
+
+// Cases laufen langsam hin und her; Maus, Finger, Tastatur, offener Case oder Knopf halten an
+(() => {
+  const reihe = document.querySelector('.reihe'), knopf = document.querySelector('.reihe-stop');
+  if (!reihe || !knopf || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pos = 0, richtung = 1, maus = false, ruheBis = 0, sichtbar = false, gestoppt = false, zuletzt = 0;
+  const warte = () => { ruheBis = performance.now() + 4000; };
+  reihe.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') maus = true; });
+  reihe.addEventListener('pointerleave', () => { maus = false; });
+  ['pointerdown', 'touchmove', 'wheel'].forEach((n) => reihe.addEventListener(n, warte, {passive: true}));
+  knopf.addEventListener('click', () => { gestoppt = !gestoppt; knopf.setAttribute('aria-pressed', gestoppt); knopf.textContent = gestoppt ? 'Weiter' : 'Pause'; });
+  reihe.addEventListener('toggle', (e) => {
+    if (e.target.open) reihe.scrollLeft += e.target.getBoundingClientRect().left - reihe.getBoundingClientRect().left;
+  }, true);
+  new IntersectionObserver((l) => { sichtbar = l[0].isIntersecting; }).observe(reihe);
+  requestAnimationFrame(function lauf(t) {
+    const dt = Math.min(50, t - zuletzt) / 1000; zuletzt = t;
+    const max = reihe.scrollWidth - reihe.clientWidth;
+    if (Math.abs(reihe.scrollLeft - pos) > 2) pos = reihe.scrollLeft;
+    if (sichtbar && !gestoppt && !maus && t > ruheBis && !reihe.querySelector('[open]') && !reihe.matches(':focus-within')) {
+      pos = Math.max(0, Math.min(max, pos + richtung * 30 * dt));
+      if (pos >= max) richtung = -1; else if (pos <= 0) richtung = 1;
+      reihe.scrollLeft = pos;
+    }
+    requestAnimationFrame(lauf);
+  });
+})();
