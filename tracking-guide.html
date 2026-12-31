@@ -206,6 +206,8 @@ footer{flex-wrap:wrap}
  .faelle li{scroll-snap-align:start;padding:22px 20px;gap:8px}.faelle b{font-size:50px}.faelle img{height:36px}.faelle p{font-size:15px}.kunden .klein{margin-top:16px;font-size:14px}
  .faq h2{margin-bottom:16px}.faq summary{font-size:18px;padding:16px 0}
 }
+s.alt{font-size:.62em;font-weight:600;opacity:.65;text-decoration-thickness:2px;white-space:nowrap}.preis s.alt{display:block;font-size:19px;margin-bottom:2px}.vorteil s.alt{font-size:1em}
+@media(max-width:600px){.preis s.alt{font-size:15px;margin:0;line-height:1}.preis span{font-size:13px;line-height:1.2}}
 </style>
 </head>
 <body>
@@ -215,7 +217,7 @@ footer{flex-wrap:wrap}
   <div>
     <h1>Fixe und optimiere dein Meta-Tracking <em>mit Claude.</em></h1>
     <p class="gross"><b>Der ultimative Claude-Guide.</b> 100&nbsp;% do it yourself, ganz ohne teure Agentur.</p>
-    <ul class="pvgl"><li><span>Machen lassen <small>(Beispiel)</small></span><b>1.692 €</b></li><li class="pguide"><span>Selber machen <small>(Guide)</small></span><b>14,90 €</b></li></ul>
+    <ul class="pvgl"><li><span>Machen lassen <small>(Beispiel)</small></span><b>1.692 €</b></li><li class="pguide"><span>Selber machen <small>(Guide)</small></span><b><s class="alt">34,90 €</s> 14,90 €</b></li></ul>
     <p class="vorteil"><b>Du sparst 20 € (57 %)</b><span>ab 16. Januar 34,90 €</span></p><a class="knopf" href="#kaufen">Ultimativen Guide holen</a>
     <p class="klein">Einmal zahlen, sofort laden. Claude ist nicht enthalten.</p>
   </div>
@@ -223,7 +225,7 @@ footer{flex-wrap:wrap}
     <div class="blatt b1"><img src="bilder/p15.jpg" alt=""></div>
     <div class="blatt b2"><img src="bilder/p12.jpg" alt=""></div>
     <div class="blatt cover"><img src="bilder/cover.jpg" alt=""></div>
-    <div class="preis"><b>14,90 €</b><span>du sparst 20 €<br>bis 15. Januar</span></div>
+    <div class="preis"><s class="alt">34,90 €</s> <b>14,90 €</b><span>du sparst 20 €<br>bis 15. Januar</span></div>
   </div>
 </div>
 </div>
@@ -262,7 +264,7 @@ footer{flex-wrap:wrap}
     <div class="seite teuer"><h3>Du lässt es machen</h3><div class="summe" data-zahl="1692">1.692 €</div><p>Rechenbeispiel fürs erste Jahr</p>
       <ul><li><span>Einrichten, 6 Std. × 94 €</span><b>564 €</b></li><li><span>Prüfen, 12 × 1 Std.</span><b>1.128 €</b></li><li><span>Das sind jeden Monat</span><b>94 €</b></li></ul></div>
     <span class="gegen" aria-hidden="true">vs.</span>
-    <div class="seite selbst"><h3>Du fixt es mit Claude</h3><div class="summe">14,90 €</div><p class="plus">einmalig</p>
+    <div class="seite selbst"><h3>Du fixt es mit Claude</h3><div class="summe"><s class="alt">34,90 €</s> 14,90 €</div><p class="plus">einmalig</p>
       <ul><li><span>Anleitungen für typische Fehler</span><b>14</b></li><li><span>Prompts zum Kopieren</span><b>23</b></li><li><span>Fahrplan</span><b>5 Tage</b></li></ul><p class="vorteil"><b>Du sparst 20 € (57 %)</b><span>ab 16. Januar 34,90 €</span></p><a class="knopf holen" href="#kaufen">Ultimativen Guide holen</a></div>
   </div>
   <div class="agentur">
@@ -278,7 +280,7 @@ footer{flex-wrap:wrap}
     <li><div><b>23 Prompts, copy &amp; paste</b><span>Auf 28 Seiten, dazu ein Plan für 5 Tage</span></div></li>
     <li><div><b>Aus der Praxis</b><span>Aus über 8 Jahren Arbeit im Paid Social</span></div></li>
   </ul></div>
-  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">14,90 €</div>  <p class="vorteil"><b>Du sparst 20 € (57 %)</b><span>ab 16. Januar 34,90 €</span></p><button class="knopf" type="button" data-kauf>Ultimativen Guide holen</button>
+  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl"><s class="alt">34,90 €</s> 14,90 €</div>  <p class="vorteil"><b>Du sparst 20 € (57 %)</b><span>ab 16. Januar 34,90 €</span></p><button class="knopf" type="button" data-kauf>Ultimativen Guide holen</button>
   <p class="klein">Einmal zahlen, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
 </div></div></section>
 
@@ -287,7 +289,7 @@ footer{flex-wrap:wrap}
   <p class="gross">Hak ab, was du sicher weißt. Dauert zwei Minuten.</p>
   <div class="check-in">
     <ul><li><label><input type="checkbox">„Ablehnen“ stoppt Pixel und Server</label></li><li><label><input type="checkbox">Jedes Event feuert genau einmal</label></li><li><label><input type="checkbox">Events kommen über Browser und Server</label></li><li><label><input type="checkbox">Mein Testkauf wird dedupliziert</label></li><li><label><input type="checkbox">Wert und Währung stimmen</label></li><li><label><input type="checkbox">Event Match Quality ohne Empfehlungen</label></li><li><label><input type="checkbox">Nur passende Leads zählen</label></li><li><label><input type="checkbox">Mein CRM meldet Käufer an Meta</label></li><li><label><input type="checkbox">Alle Anzeigen haben UTMs</label></li><li><label><input type="checkbox">Testkauf im letzten Monat gemacht</label></li></ul>
-    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Da ist noch viel offen. Erst das Tracking, dann mehr Budget.</p><p class="vorteil"><b>14,90 €, du sparst 20 €</b><span>ab 16. Januar 34,90 €</span></p><a class="knopf" href="#kaufen-unten">Ultimativen Guide holen</a></div>
+    <div class="glas stand" aria-live="polite"><p><b id="offen">10</b> von 10 Punkten offen</p><div class="meter"><i id="meter"></i></div><p id="urteil">Da ist noch viel offen. Erst das Tracking, dann mehr Budget.</p><p class="vorteil"><b><s class="alt">34,90 €</s> 14,90 €, du sparst 20 €</b><span>ab 16. Januar 34,90 €</span></p><a class="knopf" href="#kaufen-unten">Ultimativen Guide holen</a></div>
   </div>
 </div></section>
 <section class="kunden"><div class="b">
@@ -317,7 +319,7 @@ footer{flex-wrap:wrap}
     <li><div><b>23 Prompts, copy &amp; paste</b><span>Auf 28 Seiten, dazu ein Plan für 5 Tage</span></div></li>
     <li><div><b>Aus der Praxis</b><span>Aus über 8 Jahren Arbeit im Paid Social</span></div></li>
   </ul></div>
-  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl">14,90 €</div>  <p class="vorteil"><b>Du sparst 20 € (57 %)</b><span>ab 16. Januar 34,90 €</span></p><button class="knopf" type="button" data-kauf>Ultimativen Guide holen</button>
+  <div class="kasse"><span class="sofort">Angebot bis 15. Januar</span><div class="zahl"><s class="alt">34,90 €</s> 14,90 €</div>  <p class="vorteil"><b>Du sparst 20 € (57 %)</b><span>ab 16. Januar 34,90 €</span></p><button class="knopf" type="button" data-kauf>Ultimativen Guide holen</button>
   <p class="klein">Einmal zahlen, kein Abo. Inkl. MwSt.<br>Claude ist nicht enthalten.<br>Sichere Zahlung über Stripe<br>Es gelten die <a href="https://guide-kasse.digitalgetreu.workers.dev/agb">AGB</a> und die <a href="https://guide-kasse.digitalgetreu.workers.dev/widerruf">Widerrufsbelehrung</a>.</p></div>
 </div></div></section>
 </main>
