@@ -3,8 +3,8 @@
 :root{--bg:#FBF7F0;--fg:#1C1A17;--leise:#6E675E;--linie:#DED5C6;--rot:#FF5A2F;
  --sans:Figtree,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--sans);position:relative;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--sans);position:relative;overflow-x:clip}
 #faden{position:absolute;left:0;top:0;width:100%;pointer-events:none;fill:none;stroke:var(--rot);stroke-width:4;stroke-linecap:round}
 #faden>path:first-child{visibility:hidden}
 header,main,footer{position:relative;max-width:1080px;margin:0 auto;padding-left:40px;padding-right:40px}
@@ -124,7 +124,9 @@ table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--linie
  .band{margin-bottom:48px;padding:18px 0}.band ul{gap:54px;padding-right:54px}.band .logo{height:44px}.band .joy{height:56px}.band .intellifighter{height:68px}.band .auggener{height:50px}
  header nav{display:none}
 .liste li{gap:4px}
- .schritte,.raster{grid-template-columns:1fr 1fr}
+ .schritte,.raster{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .raster b{hyphens:auto;overflow-wrap:anywhere}
+ .js h2,.js summary,.js .gross,.js li,.js dl>*,.js .kontakt a{transition-duration:.35s}
  .siegel{left:auto;right:-6px;width:124px;height:124px}
  #faden{stroke-width:3}
 }

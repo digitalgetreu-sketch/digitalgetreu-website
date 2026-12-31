@@ -1,40 +1,80 @@
 // Der rote Faden: startet am Punkt im Logo, folgt der Scroll-Position,
-// schaltet unterwegs die Inhalte ein und endet als Strich unter der E-Mail-Adresse.
+// und endet als Strich unter der E-Mail-Adresse.
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
-const svg = $('#faden'), path = svg.querySelector('path'), tip = svg.querySelector('circle');
+const svg = $('#faden'), tip = svg.querySelector('circle');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const items = $$('main h2, main .gross, summary, .liste li, .schritte li, .raster li, .punkte li, dl > *, .kontakt a').filter((e) => !e.closest('.hero, .innen'));
 const kreise = $('.kreise'), rakete = $('.rakete'), teile = $$('.kreise [data-weg]');
 let len = 0, cur = 0, goal = 0, tempo = 0, running = false, last = 0;
-let punkte = [], stuecke = [], ziel = [], hoehen = [], kreisBox = null, seite = 0;
+let punkte = [], stuecke = [], ziel = [], kreisBox = null, kreisStand = -1, seite = 0, breite = 0;
 const FEIN = 3, STUECK = 120, RASTER = 4; // Punktabstand, Punkte je Teilstück, Raster der Scroll-Tabelle
 
 const box = (e) => { const r = e.getBoundingClientRect(); return {l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY}; };
 
+// Zeichenstift: rechnet Geraden, Kurven und Schlaufen direkt in Punkte um.
+// Bewusst ohne getPointAtLength: das blockiert die Seite bei dieser Länge sekundenlang.
+function stift(x, y) {
+  const roh = [{x, y}];
+  const zu = (a, b) => { x = a; y = b; roh.push({x, y}); };
+  const kurve = (ax, ay, bx, by, cx, cy) => {
+    const x0 = x, y0 = y;
+    for (let i = 1; i <= 40; i++) {
+      const t = i / 40, u = 1 - t, p = u * u * u, q = 3 * u * u * t, r = 3 * u * t * t, s = t * t * t;
+      zu(p * x0 + q * ax + r * bx + s * cx, p * y0 + q * ay + r * by + s * cy);
+    }
+  };
+  return {
+    zu, kurve,
+    ecke: (ax, ay, cx, cy) => kurve(x + (ax - x) * 2 / 3, y + (ay - y) * 2 / 3, cx + (ax - cx) * 2 / 3, cy + (ay - cy) * 2 / 3, cx, cy),
+    // Obere Hälfte einer Ellipse um (mx, my), von der aktuellen Seite zur anderen
+    bogen: (mx, my, rx, ry, dir) => { for (let i = 1; i <= 40; i++) { const w = Math.PI * i / 40; zu(mx + dir * rx * Math.cos(w), my - ry * Math.sin(w)); } },
+    // Gleichmäßig verteilte Punkte im Abstand FEIN
+    punkte: () => {
+      const aus = [roh[0]];
+      let rest = FEIN, laenge = 0;
+      for (let i = 1; i < roh.length; i++) {
+        const a = roh[i - 1], b = roh[i], l = Math.hypot(b.x - a.x, b.y - a.y);
+        laenge += l;
+        let s = rest;
+        for (; s <= l; s += FEIN) aus.push({x: a.x + (b.x - a.x) * s / l, y: a.y + (b.y - a.y) * s / l});
+        rest = s - l;
+      }
+      aus.push(roh[roh.length - 1]);
+      return [aus, laenge];
+    },
+  };
+}
+
 function build() {
-  const w = document.documentElement.clientWidth, small = w < 760;
-  svg.style.height = document.querySelector('footer').offsetTop + $('footer').offsetHeight + 'px';
+  const w = breite = document.documentElement.clientWidth, small = w < 760;
+  svg.style.height = $('footer').offsetTop + $('footer').offsetHeight + 'px';
   const edge = small ? 12 : Math.max(16, (w - 1080) / 2 + 8), r = small ? 46 : 70, R = small ? 18 : 34;
   const dot = box($('.marke i')), sx = dot.l + 3, sy = dot.b - 9;
   let x = w - edge;
-  let d = `M${sx} ${sy} C${sx + 10} ${sy + 44} ${sx + 70} ${sy + 42} ${sx + 130} ${sy + 42} L${x - 50} ${sy + 42} Q${x} ${sy + 42} ${x} ${sy + 92}`;
+  const f = stift(sx, sy);
+  f.kurve(sx + 10, sy + 44, sx + 70, sy + 42, sx + 130, sy + 42);
+  f.zu(x - 50, sy + 42);
+  f.ecke(x, sy + 42, x, sy + 92);
   $$('main section:not(.nach)').slice(1).forEach((s, i) => {
     const g = box(s).t, n = x > w / 2 ? edge : w - edge, m = w / 2, dir = n > x ? 1 : -1, b = dir * R * 1.25;
-    d += ` L${x} ${g - r}`;
+    f.zu(x, g - r);
     if (i % 2 === 0) { // mit Schlaufe
-      d += ` C${x} ${g} ${m + b} ${g + R * .7} ${m + b} ${g - R} A${R * 1.25} ${R} 0 0 ${dir > 0 ? 0 : 1} ${m - b} ${g - R} C${m - b} ${g + R * .7} ${n} ${g} ${n} ${g + r}`;
-    } else d += ` C${x} ${g} ${(x + m) / 2} ${g} ${m} ${g} S${n} ${g} ${n} ${g + r}`;
+      f.kurve(x, g, m + b, g + R * .7, m + b, g - R);
+      f.bogen(m, g - R, R * 1.25, R, dir);
+      f.kurve(m - b, g + R * .7, n, g, n, g + r);
+    } else {
+      f.kurve(x, g, (x + m) / 2, g, m, g);
+      f.kurve((m * 3 - x) / 2, g, n, g, n, g + r);
+    }
     x = n;
   });
   // Höhe über den Absatz messen: der Link selbst ist vor dem Einblenden noch 16px verschoben
   const mail = box($('.kontakt a')), y = box($('.kontakt')).t + $('.kontakt a').offsetHeight + 2;
   const links = x < w / 2;
-  d += ` L${x} ${y - 40} Q${x} ${y} ${links ? x + 40 : x - 40} ${y} L${links ? mail.r : mail.l} ${y}`;
-  path.setAttribute('d', d);
-  len = path.getTotalLength();
-  punkte = [];
-  for (let l = 0; l < len; l += FEIN) punkte.push(path.getPointAtLength(l));
-  punkte.push(path.getPointAtLength(len));
+  f.zu(x, y - 40);
+  f.ecke(x, y, links ? x + 40 : x - 40, y);
+  f.zu(links ? mail.r : mail.l, y);
+  [punkte, len] = f.punkte();
   // Sichtbar sind kurze Teilstücke: pro Bild wird nur das aktive neu gezeichnet, nicht die ganze Seite
   svg.querySelectorAll('.stueck').forEach((e) => e.remove());
   stuecke = [];
@@ -56,8 +96,8 @@ function build() {
     ziel.push(Math.min(len, k * FEIN));
   }
   for (let n = 0; n < 3; n++) ziel = glatt(ziel, 18);
-  hoehen = items.map((e) => box(e).t);
   kreisBox = kreise && box(kreise);
+  kreisStand = -1;
   cur = Math.min(cur, len);
   update();
   if (!running) zeichnen();
@@ -74,17 +114,12 @@ function update() {
   const vh = innerHeight, end = seite - vh, p = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 1;
   const y = Math.max(0, scrollY + vh * (.6 + .4 * p)) / RASTER, i = Math.min(ziel.length - 1, Math.floor(y)), j = Math.min(ziel.length - 1, i + 1);
   goal = still || p > .995 ? len : ziel[i] + (ziel[j] - ziel[i]) * (y - Math.floor(y));
-  const line = still ? Infinity : scrollY + vh * (.78 + .22 * p);
-  items.forEach((e, n) => {
-    const an = hoehen[n] < line;
-    if (an && !e.classList.contains('an')) zaehlen(e.querySelector('.riesig'));
-    e.classList.toggle('an', an);
-  });
   // Die drei Kreise schieben sich ineinander, dann zündet die Rakete
   if (kreise) {
     const q = still ? 1 : Math.max(0, Math.min(1, (vh * 1.02 - kreisBox.t + scrollY) / (vh * .3 + (kreisBox.b - kreisBox.t) * .55)));
     const weg = (1 - q) ** 2;
-    teile.forEach((t) => { const [a, b] = t.dataset.weg.split(','); t.setAttribute('transform', `translate(${a * weg} ${b * weg})`); });
+    if (q !== kreisStand) teile.forEach((t) => { const [a, b] = t.dataset.weg.split(','); t.setAttribute('transform', `translate(${a * weg} ${b * weg})`); });
+    kreisStand = q;
     rakete.classList.toggle('an', q > .93);
   }
   if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
@@ -129,10 +164,23 @@ function zeichnen() {
   svg.classList.toggle('ziel', cur === len);
 }
 
-document.documentElement.classList.add('js');
+// Inhalte blenden einmal ein, sobald sie ins Bild kommen, unabhängig vom Faden.
+// Ausgeblendet wird erst (Klasse js), wenn der Beobachter wirklich bereitsteht.
+if (!still && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((l) => l.forEach((e) => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+    e.target.classList.add('an');
+    if (e.isIntersecting) zaehlen(e.target.querySelector('.riesig'));
+    io.unobserve(e.target);
+  }), {rootMargin: innerWidth < 760 ? '0px 0px 25% 0px' : '0px 0px -8% 0px'});
+  document.documentElement.classList.add('js');
+  items.forEach((e) => io.observe(e));
+}
+
 addEventListener('scroll', update, {passive: true});
 new ResizeObserver(build).observe($('main'));
-addEventListener('resize', build);
+// Am Handy ändert die ein- und ausfahrende Adressleiste nur die Höhe: dann nicht neu aufbauen
+addEventListener('resize', () => document.documentElement.clientWidth !== breite ? build() : update());
 // Link von einer Unterseite auf einen Case: gleich aufklappen
 const oeffnen = () => {
   const c = location.hash.startsWith('#case-') && document.getElementById(location.hash.slice(1));
